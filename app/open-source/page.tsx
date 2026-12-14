@@ -16,7 +16,7 @@ export default function OpenSourcePage() {
   return (
     <PageStack>
       <PageIntro eyebrow="Open source" title="Code in the open." accent="small libraries, honest fixes.">
-        <p className="max-w-lead text-body text-pretty">{intro}</p>
+        <p className="max-w-lead text-body text-pretty sm:text-body-lg">{intro}</p>
       </PageIntro>
       <Section title="Maintained">
         <CardGrid items={libraries} />

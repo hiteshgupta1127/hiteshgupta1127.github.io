@@ -1,6 +1,7 @@
 import { ContactCard } from "@/components/home/contact-card";
 import { ContactPrompt } from "@/components/home/contact-prompt";
-import { Intro } from "@/components/home/intro";
+import { Intro, IntroAfter, OnePageIntro } from "@/components/home/intro";
+import { ReviewHome } from "@/components/review/home";
 import { ProjectList } from "@/components/projects/project-card";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Aura } from "@/components/ui/aura";
@@ -32,7 +33,16 @@ export default function HomePage() {
     return (
       <>
         <JsonLd data={person} />
-        <Intro />
+        <OnePageIntro />
+      </>
+    );
+  }
+
+  if (theme.review) {
+    return (
+      <>
+        <JsonLd data={person} />
+        <ReviewHome />
       </>
     );
   }
@@ -41,12 +51,12 @@ export default function HomePage() {
     <PageStack>
       <JsonLd data={person} />
       {theme.heroAura && <Aura />}
-      <Intro />
-      <Section title="Selected projects" action={{ href: "/projects", label: "View all" }}>
-        <ProjectList projects={featuredProjects} />
+      {theme.after ? <IntroAfter roomy={theme.heroAura} /> : <Intro roomy={theme.heroAura} />}
+      <Section title="Selected projects" action={{ href: "/projects", label: "View all", mobileLabel: "View all projects" }}>
+        <ProjectList projects={featuredProjects} teaser />
       </Section>
-      <Section title="Writing" action={{ href: "/writing", label: "View all" }}>
-        <PostList posts={posts.slice(0, 4)} />
+      <Section title="Writing" action={{ href: "/writing", label: "View all", mobileLabel: "View all writing" }}>
+        <PostList posts={posts.slice(0, 4)} hiddenOnPhone={[2]} />
       </Section>
       {theme.homeContact === "card" ? (
         <ContactCard />

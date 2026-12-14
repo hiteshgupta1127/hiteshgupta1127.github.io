@@ -11,13 +11,20 @@ type Theme = {
   heroAura: boolean;
   /** How the home page ends: a plain Contact section, or a gradient card. */
   homeContact: "prompt" | "card";
+  /** V3.2 After: 1200px pages, section titles in a left column, larger type. */
+  after: boolean;
+  /** Figma "Review redesign" (page 7, V2): divider-separated sections, a left title column, new home, project and article pages. Builds on `after`. */
+  review: boolean;
 };
 
 /** Every design the site can be built with. Pick one in site.config.ts. */
 export const themes = {
-  default: { fullSite: false, heroAura: false, homeContact: "prompt" },
-  classic: { figma: "V3.2", fullSite: true, heroAura: false, homeContact: "prompt" },
-  aura: { figma: "V3.2-G", fullSite: true, heroAura: true, homeContact: "card" },
+  default: { fullSite: false, heroAura: false, homeContact: "prompt", after: false, review: false },
+  classic: { figma: "V3.2", fullSite: true, heroAura: false, homeContact: "prompt", after: false, review: false },
+  aura: { figma: "V3.2-G", fullSite: true, heroAura: true, homeContact: "card", after: false, review: false },
+  after: { figma: "V3.2 After", fullSite: true, heroAura: false, homeContact: "prompt", after: true, review: false },
+  "after-aura": { figma: "V3.2-G After", fullSite: true, heroAura: true, homeContact: "card", after: true, review: false },
+  review: { figma: "Review redesign", fullSite: true, heroAura: false, homeContact: "prompt", after: true, review: true },
 } as const satisfies Record<string, Theme>;
 
 export type ThemeName = keyof typeof themes;

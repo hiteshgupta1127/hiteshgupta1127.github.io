@@ -13,9 +13,9 @@ export const metadata = pageMetadata({ path: "/certifications", title: "Certific
 export default function CertificationsPage() {
   requireFullSite();
   return (
-    <PageStack density="dense">
+    <PageStack>
       <PageIntro eyebrow="Certifications" title="Proof, not trophies." accent="the paper trail behind the work.">
-        <p className="max-w-lead text-body text-pretty">{intro}</p>
+        <p className="max-w-lead text-body text-pretty sm:text-body-lg">{intro}</p>
       </PageIntro>
       <Section title="Certifications">
         <DetailList items={certifications} />

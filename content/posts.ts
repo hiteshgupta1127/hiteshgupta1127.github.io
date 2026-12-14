@@ -1,10 +1,12 @@
+import type { Code } from "@/components/ui/code-block";
+
 // Placeholder content from the V3.2 Figma designs. Replace with real posts.
 
 export type Block =
   | { type: "paragraph"; text: string }
   | { type: "heading"; text: string }
   | { type: "quote"; text: string }
-  | { type: "code"; code: string };
+  | { type: "code"; code: Code };
 
 export type Post = {
   slug: string;
@@ -43,11 +45,21 @@ const unsorted: readonly Post[] = [
       },
       {
         type: "code",
-        code: `@PostMapping("/payments")
+        code: {
+          wide: `@PostMapping("/payments")
 public Payment create(@RequestHeader("Idempotency-Key") String key,
                       @RequestBody PaymentRequest req) {
     return ledger.applyOnce(key, req);   // exactly-once
 }`,
+          narrow: `@PostMapping("/payments")
+public Payment create(
+    @RequestHeader("Idempotency-Key")
+    String key,
+    @RequestBody PaymentRequest req) {
+  return ledger.applyOnce(key, req);
+  // exactly-once
+}`,
+        },
       },
       {
         type: "paragraph",

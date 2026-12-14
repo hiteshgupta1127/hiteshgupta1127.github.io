@@ -8,8 +8,8 @@ function isGroup(step: Step): step is readonly ArchitectureNode[] {
 
 function Node({ name, detail }: ArchitectureNode) {
   return (
-    <div className="flex flex-col gap-0.5 rounded-control border border-line bg-surface px-3 py-2 text-center whitespace-nowrap">
-      <span className="text-small">{name}</span>
+    <div className="flex flex-col gap-0.5 rounded-node-sm border border-line bg-surface px-3.5 py-2.5 text-center whitespace-nowrap sm:rounded-node sm:px-2 sm:py-2.25 sm:text-left">
+      <span className="text-small sm:text-label">{name}</span>
       <span className="font-mono text-label text-muted">{detail}</span>
     </div>
   );
@@ -19,16 +19,17 @@ function Node({ name, detail }: ArchitectureNode) {
 export function ArchitectureDiagram({ architecture }: { architecture: NonNullable<Project["architecture"]> }) {
   return (
     <figure className="flex flex-col items-center gap-4 rounded-card border border-line bg-surface p-6">
-      <ol className="flex flex-col items-center gap-2 sm:flex-row">
+      <ol className="flex flex-col items-center gap-1.5 sm:flex-row sm:gap-1">
         {architecture.steps.map((step, index) => (
-          <li key={index} className="flex flex-col items-center gap-2 sm:flex-row">
+          <li key={index} className="flex flex-col items-center gap-1.5 sm:flex-row sm:gap-1">
             {index > 0 && (
-              <span aria-hidden="true" className="rotate-90 text-muted sm:rotate-0">
-                →
+              <span aria-hidden="true" className="px-1 text-small text-muted">
+                <span className="sm:hidden">↓</span>
+                <span className="hidden sm:inline">→</span>
               </span>
             )}
             {isGroup(step) ? (
-              <div className="flex gap-2 sm:flex-col">
+              <div className="flex items-start gap-2 sm:flex-col">
                 {step.map((node) => (
                   <Node key={node.name} {...node} />
                 ))}
@@ -39,7 +40,7 @@ export function ArchitectureDiagram({ architecture }: { architecture: NonNullabl
           </li>
         ))}
       </ol>
-      <figcaption className="text-caption text-muted">{architecture.caption}</figcaption>
+      <figcaption className="text-center text-small text-pretty text-muted">{architecture.caption}</figcaption>
     </figure>
   );
 }

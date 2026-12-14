@@ -23,13 +23,13 @@ export default function ProjectsPage() {
   return (
     <PageStack>
       <PageIntro eyebrow="Projects" title="Things I've built." accent="and still keep running.">
-        <p className="max-w-lead text-body text-pretty text-muted">{intro}</p>
+        <p className="max-w-lead text-body text-pretty sm:text-body-lg">{intro}</p>
       </PageIntro>
       <Section title="Featured">
         <ProjectList projects={projects} />
       </Section>
       <Section title="Archive">
-        <DetailList items={archiveItems} />
+        <DetailList items={archiveItems} phoneLabel={20} labelWidth={20} />
       </Section>
     </PageStack>
   );

@@ -1,3 +1,5 @@
+import type { Code } from "@/components/ui/code-block";
+
 // Placeholder content from the V3.2 Figma designs. Replace with real projects.
 
 export type ArchitectureNode = { name: string; detail: string };
@@ -9,11 +11,17 @@ export type Project = {
   tagline: string;
   summary: string;
   stack: readonly string[];
+  /** Shorter summary and stack for the home page on phones. */
+  teaser?: { summary: string; stack: readonly string[] };
   highlight: string;
+  /** V3.2 After: the one number shown on the home page card and in "Measured results". */
+  headline?: { value: string; label: string };
+  /** Review redesign: the home card's description and meta line, and the case study's lead. */
+  review?: { summary: string; meta: string; lead: string };
   overview: readonly { label: string; value: string }[];
   problem: string;
   approach: string;
-  code?: string;
+  code?: Code;
   architecture?: {
     caption: string;
     /** Each step is one node, or a group of nodes that share the previous step. */
@@ -29,8 +37,15 @@ export const projects: readonly Project[] = [
     year: 2026,
     tagline: "an event-sourced payments ledger.",
     summary: "Double-entry ledger with exactly-once writes, built on Kafka and Postgres.",
+    teaser: { summary: "Double-entry ledger with exactly-once writes.", stack: ["Java", "Kafka"] },
     stack: ["Java", "Spring Boot", "Kafka"],
     highlight: "p99 38ms",
+    headline: { value: "0", label: "duplicates in 9 months" },
+    review: {
+      summary: "Stops payments being applied twice when clients retry.",
+      meta: "Backend lead · Java, Spring Boot, Kafka, Postgres",
+      lead: "An event-sourced payments ledger that applies each payment exactly once, even when clients retry.",
+    },
     overview: [
       { label: "Role", value: "Backend lead" },
       { label: "Stack", value: "Java, Spring Boot, Kafka, Postgres" },
@@ -41,22 +56,32 @@ export const projects: readonly Project[] = [
       "Retries from mobile clients and a flaky payment gateway caused roughly 1 in 40,000 payments to be applied twice. Each one meant a manual refund and an apology email.",
     approach:
       "Every write carries an idempotency key. The ledger service stores the key and the resulting event in one Postgres transaction, then publishes to Kafka through an outbox. Replays become no-ops instead of incidents.",
-    code: `@PostMapping("/payments")
+    code: {
+      wide: `@PostMapping("/payments")
 public Payment create(@RequestHeader("Idempotency-Key") String key,
                       @RequestBody PaymentRequest req) {
     return ledger.applyOnce(key, req);   // exactly-once
 }`,
+      narrow: `@PostMapping("/payments")
+public Payment create(
+    @RequestHeader("Idempotency-Key")
+    String key,
+    @RequestBody PaymentRequest req) {
+  return ledger.applyOnce(key, req);
+  // exactly-once
+}`,
+    },
     architecture: {
-      caption: "Write path with idempotency keys and a transactional outbox",
+      caption: "Commit to Postgres first, then publish to Kafka through the outbox",
       steps: [
         { name: "Client", detail: "HTTPS" },
         { name: "API Gateway", detail: "AWS" },
         { name: "Ledger service", detail: "Spring Boot" },
-        { name: "Kafka", detail: "outbox" },
         [
-          { name: "Postgres", detail: "ledger + keys" },
+          { name: "Postgres", detail: "ledger, keys, outbox" },
           { name: "Redis", detail: "key cache" },
         ],
+        { name: "Kafka", detail: "via outbox relay" },
       ],
     },
     results: [
@@ -71,8 +96,15 @@ public Payment create(@RequestHeader("Idempotency-Key") String key,
     year: 2026,
     tagline: "grounded answers over internal docs.",
     summary: "Grounded Q&A over 120k internal docs with hybrid search and citation checks.",
+    teaser: { summary: "Grounded Q&A over 120k internal docs.", stack: ["Python", "pgvector"] },
     stack: ["Python", "FastAPI", "pgvector"],
     highlight: "92% grounded",
+    headline: { value: "92%", label: "grounded answers" },
+    review: {
+      summary: "Answers questions over 120k internal docs, with citation checks.",
+      meta: "Python, FastAPI, pgvector",
+      lead: "Grounded answers over internal docs.",
+    },
     overview: [
       { label: "Role", value: "Tech lead" },
       { label: "Stack", value: "Python, FastAPI, pgvector, Claude API" },
@@ -95,8 +127,15 @@ public Payment create(@RequestHeader("Idempotency-Key") String key,
     year: 2025,
     tagline: "a multi-region rate limiter.",
     summary: "Token-bucket rate limiter shared across three AWS regions.",
+    teaser: { summary: "Multi-region rate limiter on AWS.", stack: ["Java", "Redis"] },
     stack: ["Java", "Redis", "AWS"],
     highlight: "−71% 429s",
+    headline: { value: "−71%", label: "429 errors" },
+    review: {
+      summary: "One rate limit shared across three AWS regions.",
+      meta: "Java, Redis, AWS",
+      lead: "A multi-region rate limiter.",
+    },
     overview: [
       { label: "Role", value: "Backend engineer" },
       { label: "Stack", value: "Java, Redis, AWS" },

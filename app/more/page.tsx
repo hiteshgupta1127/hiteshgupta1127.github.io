@@ -13,13 +13,16 @@ export const metadata = pageMetadata({ path: "/more", title: "More", description
 export default function MorePage() {
   requireFullSite();
   return (
-    <PageStack density="dense">
+    <PageStack>
       <PageIntro eyebrow="More" title="Everything else." accent="the pages behind the main ones.">
-        <p className="max-w-lead text-body text-pretty">{intro}</p>
+        <p className="max-w-lead text-body text-pretty sm:text-body-lg">{intro}</p>
       </PageIntro>
       {moreNav.map(({ title, items }) => (
         <Section key={title} title={title}>
-          <LinkList items={items.map(({ href, label, description }) => ({ href, label, value: description }))} />
+          <LinkList
+            variant="pages"
+            items={items.map(({ href, label, description }) => ({ href, label, value: description }))}
+          />
         </Section>
       ))}
     </PageStack>
