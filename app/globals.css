@@ -20,6 +20,15 @@
   --line-strong: #dad9d4;
   --muted: #6e6d69;
   --foreground: #111110;
+
+  /* Gradient moments (V3.2-G): hero aura and closing card. */
+  --aura-peach: rgb(246 199 177 / 0.75);
+  --aura-lilac: rgb(217 204 246 / 0.75);
+  --aura-sky: rgb(198 220 244 / 0.75);
+  --aura-cream: rgb(248 227 195 / 0.75);
+  --glow-from: #f9dccb;
+  --glow-via: #e6ddf8;
+  --glow-to: #d8e7f7;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -31,6 +40,14 @@
     --line-strong: #3d3c38;
     --muted: #9b9a95;
     --foreground: #ededea;
+
+    --aura-peach: rgb(107 67 52 / 0.6);
+    --aura-lilac: rgb(67 58 120 / 0.6);
+    --aura-sky: rgb(42 75 110 / 0.6);
+    --aura-cream: rgb(92 74 44 / 0.6);
+    --glow-from: #3a2a24;
+    --glow-via: #2a2645;
+    --glow-to: #1e2b3b;
   }
 }
 
@@ -48,9 +65,33 @@
   --text-display-sm--line-height: 1.05;
   --text-display-sm--letter-spacing: -0.04em;
 
+  --text-page: 3.5rem;
+  --text-page--line-height: 1.05;
+  --text-page--letter-spacing: -0.04em;
+
+  --text-article: 3.25rem;
+  --text-article--line-height: 1.05;
+  --text-article-sm: 2.25rem;
+  --text-article-sm--line-height: 1.1;
+
   --text-heading: 2.5rem;
   --text-heading--line-height: 1.1;
   --text-heading--letter-spacing: -0.03em;
+
+  --text-metric: 2.5rem;
+  --text-metric--line-height: 1.1;
+  --text-metric--letter-spacing: -0.03em;
+
+  --text-callout: 2rem;
+  --text-callout--line-height: 1.2;
+  --text-callout--letter-spacing: -0.03em;
+
+  --text-subheading: 1.375rem;
+  --text-subheading--line-height: 1.3;
+  --text-subheading--letter-spacing: -0.015em;
+
+  --text-quote: 1.625rem;
+  --text-quote--line-height: 1.25;
 
   --text-accent: 1.875rem;
   --text-accent--line-height: 1.2;
@@ -65,6 +106,10 @@
   --text-body-lg--line-height: 1.65;
   --text-body: 1.0625rem;
   --text-body--line-height: 1.65;
+
+  /* List rows, nav and card text. */
+  --text-row: 1rem;
+  --text-row--line-height: 1.5;
 
   --text-secondary: 0.9375rem;
   --text-secondary--line-height: 1.6;
@@ -83,14 +128,25 @@
   --text-code: 0.8125rem;
   --text-code--line-height: 1.7;
 
-  /* Layout: one centered column. Short intros ~60 characters, long text ~70. */
+  /* Layout: one centered column (600px on tablet). Short intros ~60 characters, long text ~70. */
   --container-content: 42rem;
+  --container-tablet: 37.5rem;
   --container-lead: 33.75rem;
   --container-reading: 37.5rem;
 
+  /* Vertical rhythm between page sections; dense pages (Résumé, Now, About) sit tighter. */
+  --spacing-section: 7.5rem;
+  --spacing-section-dense: 6rem;
+  --spacing-section-mobile: 5.5rem;
+
+  --spacing-aura: 53.75rem;
+  --spacing-aura-mobile: 35rem;
+
   /* Shape */
+  --radius-row: 0.5rem;
   --radius-control: 0.75rem;
   --radius-card: 1rem;
+  --radius-feature: 1.25rem;
 
   /* Motion: quick, color-only, easing out. */
   --default-transition-duration: 200ms;
@@ -123,6 +179,23 @@
   text-box: trim-both cap alphabetic;
 }
 
+/*
+ * Soft peach / lilac / sky wash behind a page's top, fading into the canvas.
+ * Plain radial gradients instead of blur filters keep it cheap on phones.
+ */
+@utility bg-aura {
+  background-image:
+    radial-gradient(60% 70% at 12% 8%, var(--aura-peach), transparent 70%),
+    radial-gradient(55% 75% at 50% 0%, var(--aura-lilac), transparent 70%),
+    radial-gradient(50% 65% at 90% 12%, var(--aura-sky), transparent 70%),
+    radial-gradient(45% 40% at 45% 55%, var(--aura-cream), transparent 70%);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent);
+}
+
+@utility bg-glow {
+  background-image: linear-gradient(135deg, var(--glow-from), var(--glow-via), var(--glow-to));
+}
+
 /* ---------- Base ---------- */
 
 @layer base {
@@ -148,6 +221,14 @@
   :focus-visible {
     outline: 2px solid var(--color-foreground);
     outline-offset: 3px;
+  }
+
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
   }
 }
 

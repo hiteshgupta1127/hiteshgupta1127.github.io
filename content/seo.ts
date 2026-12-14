@@ -18,3 +18,19 @@ export const baseOpenGraph = {
   locale: "en_US",
   images: [shareImage],
 } satisfies Metadata["openGraph"];
+
+type PageMetadataInput = { path: string; title?: string; description?: string };
+
+export function pageMetadata({ path, title, description }: PageMetadataInput): Metadata {
+  return {
+    ...(title && { title }),
+    ...(description && { description }),
+    alternates: { canonical: path },
+    openGraph: {
+      ...baseOpenGraph,
+      url: path,
+      ...(title && { title: `${title} · ${profile.name}` }),
+      ...(description && { description }),
+    },
+  };
+}

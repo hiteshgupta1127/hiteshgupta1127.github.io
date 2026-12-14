@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 
 import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 import { palette } from "@/content/brand";
 import { profile } from "@/content/profile";
 import { baseOpenGraph, shareImage, siteTitle } from "@/content/seo";
+import { theme } from "@/lib/theme";
 
 import { fontVariables } from "./fonts";
 import "./globals.css";
@@ -37,12 +39,30 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={fontVariables} data-scroll-behavior="smooth">
-      <body>
-        <div className="mx-auto flex min-h-dvh w-full max-w-content flex-col px-6">
-          <main className="flex-1 pt-16 sm:pt-24">{children}</main>
-          <SiteFooter />
-        </div>
+      <body className={theme.heroAura ? "relative isolate" : undefined}>
+        {theme.fullSite ? <FullSiteShell>{children}</FullSiteShell> : <OnePageShell>{children}</OnePageShell>}
       </body>
     </html>
+  );
+}
+
+function OnePageShell({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="mx-auto flex min-h-dvh w-full max-w-content flex-col px-6">
+      <main className="flex-1 pt-16 sm:pt-24">{children}</main>
+      <SiteFooter />
+    </div>
+  );
+}
+
+function FullSiteShell({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="px-6 md:px-8">
+      <div className="mx-auto flex min-h-dvh max-w-tablet flex-col lg:max-w-content">
+        <SiteHeader />
+        <main className="flex-1 pt-26 sm:pt-34">{children}</main>
+        <SiteFooter />
+      </div>
+    </div>
   );
 }
