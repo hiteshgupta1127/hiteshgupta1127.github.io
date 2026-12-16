@@ -14,7 +14,7 @@ export default function MorePage() {
   requireFullSite();
   return (
     <PageStack>
-      <PageIntro eyebrow="More" title="Everything else." accent="the pages behind the main ones.">
+      <PageIntro eyebrow="More" title="Everything else." accent="The pages behind the main ones.">
         <p className="max-w-lead text-body text-pretty sm:text-body-lg">{intro}</p>
       </PageIntro>
       {moreNav.map(({ title, items }) => (

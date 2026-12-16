@@ -23,8 +23,7 @@ export default function NotFound() {
   }
 
   return (
-    <div className={theme.grid ? "pt-20" : "pt-16"}>
-      <PageIntro
+    <PageIntro
         eyebrow="Error 404"
         title="Page not found."
         accent="It may have moved, or never existed."
@@ -35,6 +34,5 @@ export default function NotFound() {
           <ButtonLink href="/">← Back home</ButtonLink>
         </div>
       </PageIntro>
-    </div>
   );
 }

@@ -11,7 +11,7 @@ function BlockView({ block }: { block: Block }) {
       );
     case "heading":
       return theme.grid ? (
-        <h2 className="max-w-measure text-subheading-sm font-medium sm:text-essay-heading">{block.text}</h2>
+        <h2 className="mt-6 -mb-3 max-w-measure text-subheading-sm font-medium sm:text-essay-heading">{block.text}</h2>
       ) : (
         <h2 className="mt-6 -mb-3 text-subheading-sm font-medium sm:text-subheading">{block.text}</h2>
       );
@@ -24,7 +24,7 @@ function BlockView({ block }: { block: Block }) {
 
 export function ArticleBody({ blocks }: { blocks: readonly Block[] }) {
   return (
-    <div className={theme.grid ? "flex flex-col gap-8 lg:pl-column" : "flex flex-col gap-6"}>
+    <div className={`flex flex-col gap-6 ${theme.grid ? "lg:mt-[calc(var(--article-pull)*-1)] lg:pl-column" : ""}`}>
       {blocks.map((block, index) => (
         <BlockView key={index} block={block} />
       ))}

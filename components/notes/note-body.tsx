@@ -1,4 +1,3 @@
-import { DocCode } from "@/components/notes/doc-code";
 import { CodeBlock } from "@/components/ui/code-block";
 import { Quote } from "@/components/ui/quote";
 import type { NoteBlock } from "@/content/notes";
@@ -75,11 +74,7 @@ function BlockView({ block, variant }: { block: NoteBlock; variant: Variant }) {
     case "quote":
       return <Quote>{block.text}</Quote>;
     case "code":
-      return variant === "long" && typeof block.code === "string" ? (
-        <DocCode code={block.code} language={block.language} />
-      ) : (
-        <CodeBlock code={block.code} />
-      );
+      return <CodeBlock code={block.code} language={block.language} />;
     case "table":
       return <Table columns={block.columns} rows={block.rows} />;
     case "tip":

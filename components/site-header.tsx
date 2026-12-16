@@ -8,7 +8,7 @@ import { theme } from "@/lib/theme";
 export function SiteHeader() {
   if (theme.grid) {
     return (
-      <header className="flex items-center justify-between gap-6 lg:min-h-12">
+      <header className="flex min-h-11 items-center justify-between gap-6 sm:min-h-12">
         <AppLink href="/" className="text-secondary">
           {profile.name}
         </AppLink>
@@ -20,7 +20,7 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="flex items-center justify-between gap-6 pt-6 sm:pt-10">
+    <header className="flex min-h-11 items-center justify-between gap-6 sm:min-h-12">
       <AppLink href="/" className="text-secondary">
         {profile.name}
       </AppLink>

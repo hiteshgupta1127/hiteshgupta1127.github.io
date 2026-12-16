@@ -42,7 +42,7 @@ export default function HomePage() {
       <span hidden data-home />
       <JsonLd data={person} />
       {theme.heroAura && <Aura />}
-      {theme.grid ? <IntroGrid roomy={theme.heroAura} /> : <Intro roomy={theme.heroAura} />}
+      {theme.grid ? <IntroGrid /> : <Intro />}
       <Section
         home
         title="Selected projects"

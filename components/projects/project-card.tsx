@@ -20,7 +20,7 @@ function ProjectCardGrid({ project, teaser }: { project: Project; teaser: boolea
       className="flex flex-col gap-2 rounded-card border border-line bg-surface p-6 transition-colors hover:border-line-strong"
     >
       <div className="flex items-baseline justify-between gap-4">
-        <h3 className={teaser ? "text-title font-medium" : "text-card-sm font-medium sm:text-section-sm"}>
+        <h3 className={teaser ? "text-card-sm font-medium sm:text-title" : "text-card-sm font-medium sm:text-section-sm"}>
           {project.name}
         </h3>
         <span className="font-mono text-label text-muted">{project.year}</span>

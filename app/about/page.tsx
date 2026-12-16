@@ -19,7 +19,7 @@ export default function AboutPage() {
   return (
     <PageStack>
       {theme.grid ? (
-        <header className="flex flex-col gap-8 pt-4">
+        <header className="flex flex-col gap-8">
           <Portrait />
           <Eyebrow>About</Eyebrow>
           <h1 className="text-title-page-sm font-light sm:text-title-page">{about.headline}</h1>

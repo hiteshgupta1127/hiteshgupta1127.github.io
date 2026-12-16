@@ -18,7 +18,7 @@ export default function ResumePage() {
         eyebrow={`Résumé · updated ${resumeUpdated}`}
         title={profile.name}
         titleStyle="name"
-        accent="backend engineer, Java & AI."
+        accent="Backend engineer, Java & AI."
       >
         <div className="pt-2">
           <ButtonRow>
@@ -26,7 +26,7 @@ export default function ResumePage() {
               Download PDF
             </ButtonLink>
             <ButtonLink href={`mailto:${profile.email}`}>Email me</ButtonLink>
-            <ButtonLink href={profile.links.linkedin}>{theme.grid ? "LinkedIn ↗" : "LinkedIn"}</ButtonLink>
+            <ButtonLink href={profile.links.linkedin}>LinkedIn</ButtonLink>
           </ButtonRow>
         </div>
       </PageIntro>
@@ -41,7 +41,7 @@ export default function ResumePage() {
               className={`flex flex-col border-b border-line ${theme.grid ? "gap-2 pb-6" : "gap-2.5 pb-5"}`}
             >
               <div className="flex items-center justify-between gap-3">
-                <h3 data-keep-sans className="text-row">
+                <h3 data-keep-sans className="text-row font-medium">
                   {"resumeRole" in job ? job.resumeRole : job.role} <span className="text-muted">· {job.company}</span>
                 </h3>
                 <span className="shrink-0 font-mono text-label text-muted uppercase">{job.period}</span>

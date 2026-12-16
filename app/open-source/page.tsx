@@ -15,7 +15,7 @@ export default function OpenSourcePage() {
   requireFullSite();
   return (
     <PageStack>
-      <PageIntro eyebrow="Open source" title="Code in the open." accent="small libraries, honest fixes.">
+      <PageIntro eyebrow="Open source" title="Code in the open." accent="Small libraries, honest fixes.">
         <p className="max-w-lead text-body text-pretty sm:text-body-lg">{intro}</p>
       </PageIntro>
       <Section title="Maintained">

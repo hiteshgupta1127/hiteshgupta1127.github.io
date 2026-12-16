@@ -14,8 +14,10 @@ const titleStyles = {
 /** Grid layout sizes; serif titles sit in the content column, beside the back link and eyebrow. */
 const gridTitleStyles = {
   sans: "text-title-page-sm font-light sm:text-title-page",
-  serif: "text-essay-sm font-light text-pretty sm:text-essay lg:flex-1",
-  display: "text-display-sm font-light sm:text-display",
+  /** Reserves three lines, so the text below starts at the same height for any title length. */
+  serif: "text-essay-sm font-light text-pretty sm:text-essay lg:max-w-measure lg:min-h-[3lh] lg:flex-1",
+  /** The 404: a regular page title on phones, the display size from 640px up. */
+  display: "text-title-page-sm font-light sm:text-display",
   legacy: "text-display-sm font-light sm:text-page",
   /** The résumé's name: larger than other page titles on phones. */
   name: "text-page-sm font-light sm:text-title-page",
@@ -52,7 +54,7 @@ export function PageIntro({
 
     if (titleStyle === "serif") {
       return (
-        <header className={`flex flex-col pt-4 lg:flex-row lg:gap-6 ${gap}`}>
+        <header className={`flex flex-col lg:flex-row lg:gap-6 ${gap}`}>
           <div className={`flex flex-col lg:w-96 lg:shrink-0 lg:gap-4 ${gap}`}>
             {backLink}
             {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
@@ -64,7 +66,7 @@ export function PageIntro({
     }
 
     return (
-      <header className="flex flex-col gap-6 pt-4">
+      <header className="flex flex-col gap-6">
         {backLink}
         {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
         <div className="flex flex-col gap-4">
@@ -81,7 +83,7 @@ export function PageIntro({
   }
 
   return (
-    <header className={`flex flex-col pt-4 ${gap}`}>
+    <header className={`flex flex-col ${gap}`}>
       {back && (
         <p className="text-small">
           <TextLink href={back.href} direction="back">

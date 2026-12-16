@@ -11,7 +11,7 @@ function isGroup(step: Step): step is readonly ArchitectureNode[] {
 function Node({ name, detail }: ArchitectureNode) {
   return (
     <div
-      className={`flex flex-col gap-0.5 rounded-node-sm border border-line bg-surface px-3.5 py-2.5 text-center whitespace-nowrap sm:rounded-node sm:px-2 sm:py-2.25 sm:text-left ${theme.grid ? "" : "sm:max-w-(--node-max) sm:whitespace-normal"}`}
+      className={`flex flex-col rounded-node-sm border border-line bg-surface px-3.5 py-2.5 text-center whitespace-nowrap sm:rounded-node sm:px-2 sm:text-left ${theme.grid ? "sm:py-2" : "gap-0.5 sm:max-w-(--node-max) sm:py-2.25 sm:whitespace-normal"}`}
     >
       <span data-node-name className="text-small sm:text-label">
         {name}

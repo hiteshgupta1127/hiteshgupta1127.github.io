@@ -5,6 +5,13 @@ export const primaryNav = [
   { href: "/writing", label: "Writing" },
   { href: "/notes", label: "Notes" },
   { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+  { href: "/resume", label: "Résumé" },
+] as const satisfies readonly NavItem[];
+
+/** The phone menu lists Résumé before Contact (Figma), the header nav the other way round. */
+export const menuNav = [
+  ...primaryNav.slice(0, 4),
   { href: "/resume", label: "Résumé" },
   { href: "/contact", label: "Contact" },
 ] as const satisfies readonly NavItem[];

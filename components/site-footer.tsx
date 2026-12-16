@@ -4,8 +4,8 @@ import { profile } from "@/content/profile";
 import { theme } from "@/lib/theme";
 
 const elsewhereGrid = [
-  { href: profile.links.github, label: "GitHub ↗" },
-  { href: profile.links.linkedin, label: "LinkedIn ↗" },
+  { href: profile.links.github, label: "GitHub" },
+  { href: profile.links.linkedin, label: "LinkedIn" },
   { href: `mailto:${profile.email}`, label: "Email" },
 ];
 
@@ -56,11 +56,11 @@ export function SiteFooter() {
 
   if (theme.grid) {
     return (
-      <footer className="flex flex-col gap-4 border-t border-line pt-6 text-small text-muted sm:gap-3 lg:flex-row lg:items-center lg:justify-between">
+      <footer className="flex flex-col gap-4 border-t border-line pt-6 text-small text-muted lg:flex-row lg:items-center lg:justify-between">
         <p>
           &copy; {profile.copyrightYear} {profile.name}
         </p>
-        <div className="flex flex-col gap-y-2 lg:flex-row lg:gap-x-8 lg:gap-y-0">
+        <div className="flex flex-col gap-y-2 sm:flex-row sm:gap-x-8 sm:gap-y-0">
           <FooterLinksGrid label="More pages" links={secondaryNav} />
           <FooterLinksGrid label="Elsewhere" links={elsewhereGrid} />
         </div>

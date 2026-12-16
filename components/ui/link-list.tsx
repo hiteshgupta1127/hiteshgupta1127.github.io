@@ -23,7 +23,7 @@ const variants = {
 /** Grid layout: 16px throughout, and no top rule (the section already has one). */
 const gridVariants = {
   channels: variants.channels,
-  pages: { row: "py-4", label: "text-copy sm:w-45", value: "text-copy", arrow: "text-small" },
+  pages: { row: "py-4", label: "text-copy sm:w-45 sm:text-row", value: "text-copy", arrow: "text-small" },
 } as const;
 
 type LinkListProps = { items: readonly LinkItem[]; variant?: keyof typeof variants };
@@ -39,9 +39,11 @@ export function LinkList({ items, variant = "channels" }: LinkListProps) {
               <span className={`shrink-0 underline-offset-4 group-hover:underline ${style.label}`}>{label}</span>
               <span className={`min-w-0 flex-1 sm:truncate ${style.value}`}>{value}</span>
             </span>
-            <span aria-hidden="true" className={`text-muted ${style.arrow}`}>
-              {href.startsWith("/") ? "→" : "↗"}
-            </span>
+            {href.startsWith("/") && (
+              <span aria-hidden="true" className={`text-muted ${style.arrow}`}>
+                →
+              </span>
+            )}
           </AppLink>
         </li>
       ))}

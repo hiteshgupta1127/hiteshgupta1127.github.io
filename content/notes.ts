@@ -1,6 +1,6 @@
 // Placeholder content from the V3.2 Figma designs. Replace with real notes.
 
-import type { Code } from "@/components/ui/code-block";
+import type { Code, CodeLanguage } from "@/components/ui/code-block";
 
 /** Topic chips on the Notes page, in order. */
 export const noteTopics = ["Kafka", "Spring", "Postgres", "LLM", "AWS", "Java"] as const;
@@ -12,7 +12,7 @@ export type NoteBlock =
   /** Smaller title; short notes use it for every heading. `toc` is its label under "On this page". */
   | { type: "subheading"; text: string; toc?: string }
   | { type: "quote"; text: string }
-  | { type: "code"; code: Code; language?: string }
+  | { type: "code"; code: Code; language?: CodeLanguage }
   | { type: "table"; columns: readonly string[]; rows: readonly (readonly string[])[] }
   | { type: "tip"; text: string };
 

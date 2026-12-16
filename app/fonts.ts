@@ -21,7 +21,7 @@ export const geistMono = Geist_Mono({
   preload: false,
 });
 
-/** Headings in the "quiet" theme (Figma V3.2 type 6). */
+/** Headings with the "quiet" style (Figma T6). */
 export const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-jakarta",
@@ -29,7 +29,7 @@ export const jakarta = Plus_Jakarta_Sans({
   preload: false,
 });
 
-/** Body and headings in the "geist" themes (Figma V7), in place of Inter. */
+/** Body and headings with the "geist" style (Figma V7), in place of Inter. */
 export const geist = Geist({
   subsets: ["latin"],
   variable: "--font-geist",

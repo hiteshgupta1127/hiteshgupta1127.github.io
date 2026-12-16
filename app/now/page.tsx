@@ -19,7 +19,7 @@ export default function NowPage() {
       <PageIntro
         eyebrow={`Now · updated ${now.updated}`}
         title="What I'm doing now."
-        accent="a page I keep honest, roughly monthly."
+        accent="A page I keep honest, roughly monthly."
       >
         <p className="max-w-lead text-body text-pretty sm:text-body-lg">{intro}</p>
       </PageIntro>

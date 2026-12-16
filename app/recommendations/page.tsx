@@ -13,7 +13,7 @@ export default function RecommendationsPage() {
   requireFullSite();
   return (
     <PageStack>
-      <PageIntro eyebrow="Recommendations" title="In their words." accent="people I've built things with.">
+      <PageIntro eyebrow="Recommendations" title="In their words." accent="People I've built things with.">
         <p className="max-w-lead text-body text-pretty sm:text-body-lg">{intro}</p>
       </PageIntro>
       <Section title="From LinkedIn">

@@ -1,41 +1,45 @@
+import hljs from "highlight.js/lib/core";
+import java from "highlight.js/lib/languages/java";
+import plaintext from "highlight.js/lib/languages/plaintext";
+
+import { CodeFrame } from "@/components/ui/code-frame";
+import { theme } from "@/lib/theme";
+
+hljs.registerLanguage("java", java);
+hljs.registerLanguage("plaintext", plaintext);
+
 /** A plain string, or two layouts of the same snippet: `narrow` is reflowed to fit a phone without scrolling. */
 export type Code = string | { wide: string; narrow: string };
 
-import { theme } from "@/lib/theme";
+/** Languages the site highlights, by the name shown in the code bar. */
+export type CodeLanguage = "Java" | "Text";
 
-const boxBase = "overflow-x-auto rounded-control border border-line bg-subtle p-5 font-mono text-code-sm sm:text-code";
-const gridBox =
-  "max-w-measure overflow-x-auto rounded-control border border-line bg-subtle p-6 font-mono text-code-sm sm:text-code";
-const gridBoxFill = gridBox.replace("max-w-measure ", "");
+const grammars: Record<CodeLanguage, string> = { Java: "java", Text: "plaintext" };
 
-/** `fill`: the box spans its column instead of stopping at the reading measure. `scroll`: phones scroll the wide snippet instead of reflowing it. */
-export function CodeBlock({ code, fill = false, scroll = false }: { code: Code; fill?: boolean; scroll?: boolean }) {
-  const box = theme.grid ? (fill ? gridBoxFill : gridBox) : boxBase;
+type CodeBlockProps = {
+  code: Code;
+  language?: CodeLanguage;
+  /** The block spans its column instead of stopping at the reading measure. */
+  fill?: boolean;
+  /** Phones scroll the wide snippet instead of reflowing it. */
+  scroll?: boolean;
+};
 
-  if (typeof code === "string") {
-    return (
-      <pre className={box}>
-        <code>{code}</code>
-      </pre>
-    );
+export function CodeBlock({ code, language = "Java", fill = false, scroll = false }: CodeBlockProps) {
+  const width = theme.grid && !fill ? "max-w-measure" : "";
+
+  function frame(source: string, className = "") {
+    const { value } = hljs.highlight(source, { language: grammars[language] });
+    return <CodeFrame language={language} code={source} html={value} className={`${width} ${className}`} />;
   }
 
-  if (scroll) {
-    return (
-      <pre className={box}>
-        <code>{code.wide}</code>
-      </pre>
-    );
-  }
+  if (typeof code === "string") return frame(code);
+  if (scroll) return frame(code.wide);
 
   return (
     <>
-      <pre className={`${box} sm:hidden`}>
-        <code>{code.narrow}</code>
-      </pre>
-      <pre className={`${box} hidden sm:block`}>
-        <code>{code.wide}</code>
-      </pre>
+      {frame(code.narrow, "sm:hidden")}
+      {frame(code.wide, "hidden sm:block")}
     </>
   );
 }

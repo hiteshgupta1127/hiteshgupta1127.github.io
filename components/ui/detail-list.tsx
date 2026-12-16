@@ -1,6 +1,6 @@
 import { theme } from "@/lib/theme";
 
-/** `href` turns the meta text into a link, such as "Verify ↗". */
+/** `href` turns the meta text into a link, such as "Verify". */
 type Detail = { label: string; value: string; meta?: string; href?: string };
 
 /** Label column width on phones; without one, phone rows stack. */
@@ -41,7 +41,7 @@ export function DetailList({ items, phoneLabel, uppercase = false, labelWidth = 
                 <a
                   href={href}
                   {...(href.startsWith("http") && { target: "_blank", rel: "noreferrer" })}
-                  className="transition-colors hover:text-foreground"
+                  className="-my-3 flex min-h-11 items-center transition-colors hover:text-foreground"
                 >
                   {meta}
                 </a>

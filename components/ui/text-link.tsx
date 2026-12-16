@@ -13,7 +13,7 @@ export function TextLink({ href, children, direction = "forward", tone = "muted"
   return (
     <AppLink
       href={href}
-      className={`inline-flex items-center gap-1.5 underline-offset-4 transition-colors hover:underline ${color}`}
+      className={`inline-flex items-center gap-1.5 underline-offset-4 transition-colors hover:underline max-sm:-my-3 max-sm:min-h-11 ${color}`}
     >
       {direction === "back" && <span aria-hidden="true">←</span>}
       {children}

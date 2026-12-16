@@ -14,7 +14,7 @@ export default function LabPage() {
   requireFullSite();
   return (
     <PageStack>
-      <PageIntro eyebrow="Lab" title="Small experiments." accent="half-finished, honest, occasionally useful.">
+      <PageIntro eyebrow="Lab" title="Small experiments." accent="Half-finished, honest, occasionally useful.">
         <p className="max-w-lead text-body text-pretty sm:text-body-lg">{intro}</p>
       </PageIntro>
       <Section title="Experiments">

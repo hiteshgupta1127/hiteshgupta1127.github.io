@@ -19,7 +19,7 @@ export function NoteRows({ notes }: { notes: readonly Note[] }) {
                 : "group flex flex-col gap-1 border-b border-line py-3.5 sm:flex-row sm:items-baseline sm:gap-4"
             }
           >
-            <time dateTime={note.date} className="shrink-0 font-mono text-label text-muted sm:w-24">
+            <time dateTime={note.date} className={`shrink-0 font-mono text-label text-muted ${theme.grid ? "sm:w-18" : "sm:w-24"}`}>
               {formatMonthDay(note.date)}
             </time>
             <span
@@ -28,7 +28,7 @@ export function NoteRows({ notes }: { notes: readonly Note[] }) {
               {note.title}
             </span>
             <span
-              className={`shrink-0 text-muted ${theme.grid ? "font-mono text-label sm:font-sans sm:text-small" : "text-small"}`}
+              className={`shrink-0 text-muted ${theme.grid ? "font-mono text-label" : "text-small"}`}
             >
               {note.topic}
             </span>
@@ -73,7 +73,7 @@ export function NoteCards({ notes }: { notes: readonly Note[] }) {
             className="flex flex-col gap-2 rounded-card border border-line bg-surface p-6 transition-colors hover:border-line-strong"
           >
             <span className="flex items-baseline justify-between gap-4">
-              <span data-card-title className={theme.grid ? "text-card-sm font-medium" : "text-title font-medium"}>
+              <span data-card-title className={theme.grid ? "text-card-sm font-medium sm:text-title" : "text-title font-medium"}>
                 {note.title}
               </span>
               <span className="font-mono text-label text-muted">{formatYear(note.date)}</span>

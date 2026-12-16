@@ -10,7 +10,7 @@ const baseGrid =
 
 const variants = {
   solid: "bg-foreground text-canvas hover:bg-foreground/90",
-  outline: "border border-line-strong text-foreground hover:bg-subtle",
+  outline: "border border-line-control text-foreground hover:bg-subtle",
 } as const;
 
 type ButtonLinkProps = AppLinkProps & { variant?: keyof typeof variants };

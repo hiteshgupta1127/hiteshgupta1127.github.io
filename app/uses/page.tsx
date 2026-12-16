@@ -14,7 +14,7 @@ export default function UsesPage() {
   requireFullSite();
   return (
     <PageStack>
-      <PageIntro eyebrow="Uses" title="What I work with." accent="the boring tools that never break.">
+      <PageIntro eyebrow="Uses" title="What I work with." accent="The boring tools that never break.">
         <p className="max-w-lead text-body text-pretty sm:text-body-lg">{intro}</p>
       </PageIntro>
       {uses.map(({ title, items }) => (

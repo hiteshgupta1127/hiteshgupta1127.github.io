@@ -89,7 +89,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         {intro}
         {sections}
         <div className="flex flex-col gap-4 lg:pl-column">
-          <p className="font-mono text-label text-muted uppercase">Get in touch</p>
+          <p className="font-mono text-label tracking-section text-muted uppercase">Get in touch</p>
           <div className="flex flex-col gap-2 sm:flex-row">
             <ButtonLink variant="solid" href={`mailto:${profile.email}`}>
               Email me
@@ -106,7 +106,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       {intro}
       {sections}
       <div className="flex flex-col gap-4">
-        <p className="font-mono text-label text-muted uppercase">Get in touch</p>
+        <p className="font-mono text-label tracking-section text-muted uppercase">Get in touch</p>
         <div className="flex flex-col gap-2 sm:flex-row">
           <ButtonLink variant="solid" href={`mailto:${profile.email}`} className="h-12">
             Email me

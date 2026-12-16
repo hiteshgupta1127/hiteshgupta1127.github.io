@@ -14,7 +14,7 @@ export default function WritingPage() {
   requireFullSite();
   return (
     <PageStack>
-      <PageIntro eyebrow="Writing" title="Writing" accent="notes from production." gap="gap-5">
+      <PageIntro eyebrow="Writing" title="Writing" accent="Notes from production." gap="gap-5">
         <p className="max-w-lead text-body text-pretty sm:text-body-lg">{intro}</p>
       </PageIntro>
       {postsByYear().map(([year, posts]) => (

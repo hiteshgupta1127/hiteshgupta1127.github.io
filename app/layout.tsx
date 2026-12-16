@@ -45,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         .filter(Boolean)
         .join(" ")}
       data-quiet={theme.quiet || undefined}
+      data-grid={theme.grid || undefined}
       data-geist={theme.geist || undefined}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
@@ -70,9 +71,9 @@ function FullSiteShell({ children }: { children: React.ReactNode }) {
   if (theme.grid) {
     return (
       <div className="px-6 md:px-8">
-        <div className="mx-auto flex min-h-dvh max-w-tablet flex-col gap-16 pt-6 pb-12 sm:gap-24 sm:pt-12 sm:pb-16 lg:max-w-wide">
+        <div className="mx-auto flex min-h-dvh max-w-tablet flex-col pt-4 pb-12 sm:pt-6 sm:pb-16 lg:max-w-wide">
           <SiteHeader />
-          <main className="flex-1">{children}</main>
+          <main className="mt-12 mb-16 flex-1 sm:mt-16 sm:mb-24">{children}</main>
           <SiteFooter />
         </div>
       </div>
@@ -81,9 +82,9 @@ function FullSiteShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="px-6 md:px-8">
-      <div className="mx-auto flex min-h-dvh max-w-tablet flex-col lg:max-w-content">
+      <div className="mx-auto flex min-h-dvh max-w-tablet flex-col pt-4 sm:pt-6 lg:max-w-content">
         <SiteHeader />
-        <main className="flex-1 pt-15 sm:pt-24">{children}</main>
+        <main className="flex-1 pt-12 sm:pt-16">{children}</main>
         <SiteFooter />
       </div>
     </div>

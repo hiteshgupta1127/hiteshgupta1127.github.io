@@ -14,7 +14,7 @@ export default function TalksPage() {
   requireFullSite();
   return (
     <PageStack>
-      <PageIntro eyebrow="Talks" title="Said out loud." accent="meetups, team talks and the odd podcast.">
+      <PageIntro eyebrow="Talks" title="Said out loud." accent="Meetups, team talks and the odd podcast.">
         <p className="max-w-lead text-body text-pretty sm:text-body-lg">{intro}</p>
       </PageIntro>
       <Section title="Talks">

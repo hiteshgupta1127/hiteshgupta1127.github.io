@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { AppLink } from "@/components/ui/app-link";
 import { ButtonLink } from "@/components/ui/button-link";
-import { menuMore, primaryNav } from "@/content/navigation";
+import { menuMore, menuNav, primaryNav } from "@/content/navigation";
 import { profile } from "@/content/profile";
 import { theme } from "@/lib/theme";
 
@@ -44,7 +44,7 @@ function MobileMenu({ pathname, onClose }: { pathname: string; onClose: () => vo
 
         <nav aria-label="Main">
           <ul className="flex flex-col">
-            {primaryNav.map(({ href, label }) => (
+            {menuNav.map(({ href, label }) => (
               <li key={href}>
                 <AppLink
                   href={href}
@@ -71,7 +71,7 @@ function MobileMenu({ pathname, onClose }: { pathname: string; onClose: () => vo
                   href={href}
                   onClick={onClose}
                   aria-current={isActive(pathname, href) ? "page" : undefined}
-                  className={`text-row transition-colors hover:text-foreground ${isActive(pathname, href) ? "text-foreground" : "text-muted"}`}
+                  className={`-my-3 flex min-h-11 items-center text-row transition-colors hover:text-foreground ${isActive(pathname, href) ? "text-foreground" : "text-muted"}`}
                 >
                   {label}
                 </AppLink>
@@ -88,10 +88,14 @@ function MobileMenu({ pathname, onClose }: { pathname: string; onClose: () => vo
               </ButtonLink>
               <ul className="flex gap-6 text-small text-muted">
                 <li>
-                  <AppLink href={profile.links.github}>GitHub ↗</AppLink>
+                  <AppLink href={profile.links.github} className="-my-3 flex min-h-11 items-center">
+                    GitHub
+                  </AppLink>
                 </li>
                 <li>
-                  <AppLink href={profile.links.linkedin}>LinkedIn ↗</AppLink>
+                  <AppLink href={profile.links.linkedin} className="-my-3 flex min-h-11 items-center">
+                    LinkedIn
+                  </AppLink>
                 </li>
               </ul>
             </div>
@@ -103,10 +107,14 @@ function MobileMenu({ pathname, onClose }: { pathname: string; onClose: () => vo
             </ButtonLink>
             <ul className="flex gap-5 text-small text-muted">
               <li>
-                <AppLink href={profile.links.github}>GitHub</AppLink>
+                <AppLink href={profile.links.github} className="-my-3 flex min-h-11 items-center">
+                  GitHub
+                </AppLink>
               </li>
               <li>
-                <AppLink href={profile.links.linkedin}>LinkedIn</AppLink>
+                <AppLink href={profile.links.linkedin} className="-my-3 flex min-h-11 items-center">
+                  LinkedIn
+                </AppLink>
               </li>
             </ul>
           </div>
@@ -133,9 +141,6 @@ export function SiteNavLinks({ pathname, strongOnHome = false }: SiteNavProps & 
     setMenuOpen(false);
   }
 
-  const pill =
-    "lg:order-last lg:flex lg:h-12 lg:items-center lg:rounded-full lg:border lg:border-line-strong lg:px-6 lg:hover:bg-subtle";
-
   return (
     <>
       {theme.grid ? (
@@ -145,11 +150,11 @@ export function SiteNavLinks({ pathname, strongOnHome = false }: SiteNavProps & 
               {primaryNav.map(({ href, label }) => {
                 const active = isActive(pathname, href);
                 return (
-                  <li key={href} className={href === "/resume" ? "lg:order-last" : undefined}>
+                  <li key={href}>
                     <AppLink
                       href={href}
                       aria-current={active ? "page" : undefined}
-                      className={`text-small transition-colors hover:text-foreground ${href === "/resume" ? pill : ""} ${active ? "font-medium text-foreground" : idle}`}
+                      className={`text-small transition-colors hover:text-foreground ${active ? "font-medium text-foreground" : idle}`}
                     >
                       {label}
                     </AppLink>
