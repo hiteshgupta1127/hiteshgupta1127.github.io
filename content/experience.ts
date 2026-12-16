@@ -24,6 +24,8 @@ export const jobs = [
   },
   {
     role: "Backend Engineering Intern",
+    /** Shorter title for the résumé, where the role shares a line with the dates. */
+    resumeRole: "Backend Intern",
     company: "Company C",
     period: "2021 — 2022",
     highlights: ["Search freshness from 6h to 10 min."],

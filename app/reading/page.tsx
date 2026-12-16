@@ -13,9 +13,9 @@ export const metadata = pageMetadata({ path: "/reading", title: "Reading", descr
 export default function ReadingPage() {
   requireFullSite();
   return (
-    <PageStack density="dense">
+    <PageStack>
       <PageIntro eyebrow="Reading" title="Books I go back to." accent="and a few still on the shelf.">
-        <p className="max-w-lead text-body text-pretty">{intro}</p>
+        <p className="max-w-lead text-body text-pretty sm:text-body-lg">{intro}</p>
       </PageIntro>
       {reading.map(({ title, items }) => (
         <Section key={title} title={title}>

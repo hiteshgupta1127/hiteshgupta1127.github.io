@@ -5,9 +5,10 @@ import { SiteHeader } from "@/components/site-header";
 import { palette } from "@/content/brand";
 import { profile } from "@/content/profile";
 import { baseOpenGraph, shareImage, siteTitle } from "@/content/seo";
+import { colorSchemeScript } from "@/lib/color-scheme";
 import { theme } from "@/lib/theme";
 
-import { fontVariables } from "./fonts";
+import { fontVariables, geist, jakarta } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -38,8 +39,18 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={fontVariables} data-scroll-behavior="smooth">
+    <html
+      lang="en"
+      className={[fontVariables, theme.quiet && jakarta.variable, theme.geist && geist.variable]
+        .filter(Boolean)
+        .join(" ")}
+      data-quiet={theme.quiet || undefined}
+      data-geist={theme.geist || undefined}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <body className={theme.heroAura ? "relative isolate" : undefined}>
+        {theme.fullSite && <script dangerouslySetInnerHTML={{ __html: colorSchemeScript }} />}
         {theme.fullSite ? <FullSiteShell>{children}</FullSiteShell> : <OnePageShell>{children}</OnePageShell>}
       </body>
     </html>
@@ -56,11 +67,23 @@ function OnePageShell({ children }: { children: React.ReactNode }) {
 }
 
 function FullSiteShell({ children }: { children: React.ReactNode }) {
+  if (theme.grid) {
+    return (
+      <div className="px-6 md:px-8">
+        <div className="mx-auto flex min-h-dvh max-w-tablet flex-col gap-16 pt-6 pb-12 sm:gap-24 sm:pt-12 sm:pb-16 lg:max-w-wide">
+          <SiteHeader />
+          <main className="flex-1">{children}</main>
+          <SiteFooter />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="px-6 md:px-8">
       <div className="mx-auto flex min-h-dvh max-w-tablet flex-col lg:max-w-content">
         <SiteHeader />
-        <main className="flex-1 pt-26 sm:pt-34">{children}</main>
+        <main className="flex-1 pt-15 sm:pt-24">{children}</main>
         <SiteFooter />
       </div>
     </div>

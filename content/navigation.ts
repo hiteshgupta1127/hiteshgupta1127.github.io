@@ -3,7 +3,9 @@ export type NavItem = { href: string; label: string };
 export const primaryNav = [
   { href: "/projects", label: "Projects" },
   { href: "/writing", label: "Writing" },
+  { href: "/notes", label: "Notes" },
   { href: "/about", label: "About" },
+  { href: "/resume", label: "Résumé" },
   { href: "/contact", label: "Contact" },
 ] as const satisfies readonly NavItem[];
 
@@ -23,7 +25,7 @@ export const moreNav = [
     title: "Career",
     items: [
       { href: "/resume", label: "Résumé", description: "Experience, skills and education" },
-      { href: "/certifications", label: "Certifications", description: "AWS, Java and courses" },
+      { href: "/certifications", label: "Certifications", description: "AWS, Java and courses, with links to verify" },
       { href: "/recommendations", label: "Recommendations", description: "Notes from managers and teammates" },
     ],
   },
@@ -47,3 +49,15 @@ export const moreNav = [
 ] as const satisfies readonly MoreGroup[];
 
 export const morePages: readonly MoreItem[] = moreNav.flatMap(({ items }): readonly MoreItem[] => items);
+
+/** The phone menu's "More" grid: every page not already in the main list, in reading order. */
+export const menuMore = [
+  { href: "/now", label: "Now" },
+  { href: "/lab", label: "Lab" },
+  { href: "/open-source", label: "Open source" },
+  { href: "/certifications", label: "Certifications" },
+  { href: "/uses", label: "Uses" },
+  { href: "/talks", label: "Talks" },
+  { href: "/recommendations", label: "Recommendations" },
+  { href: "/reading", label: "Reading" },
+] as const satisfies readonly NavItem[];

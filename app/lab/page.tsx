@@ -15,7 +15,7 @@ export default function LabPage() {
   return (
     <PageStack>
       <PageIntro eyebrow="Lab" title="Small experiments." accent="half-finished, honest, occasionally useful.">
-        <p className="max-w-lead text-body text-pretty">{intro}</p>
+        <p className="max-w-lead text-body text-pretty sm:text-body-lg">{intro}</p>
       </PageIntro>
       <Section title="Experiments">
         <CardGrid items={experiments} />

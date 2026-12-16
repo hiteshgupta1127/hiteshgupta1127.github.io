@@ -15,7 +15,7 @@ export default function TalksPage() {
   return (
     <PageStack>
       <PageIntro eyebrow="Talks" title="Said out loud." accent="meetups, team talks and the odd podcast.">
-        <p className="max-w-lead text-body text-pretty">{intro}</p>
+        <p className="max-w-lead text-body text-pretty sm:text-body-lg">{intro}</p>
       </PageIntro>
       <Section title="Talks">
         <CardGrid items={talks} />

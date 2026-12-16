@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 
 import { ArchitectureDiagram } from "@/components/projects/architecture-diagram";
+import { ButtonLink } from "@/components/ui/button-link";
 import { CodeBlock } from "@/components/ui/code-block";
 import { DetailList } from "@/components/ui/detail-list";
 import { MetricList } from "@/components/ui/metric-list";
@@ -8,9 +9,10 @@ import { PageIntro } from "@/components/ui/page-intro";
 import { PageStack } from "@/components/ui/page-stack";
 import { Section } from "@/components/ui/section";
 import { TextLink } from "@/components/ui/text-link";
+import { profile } from "@/content/profile";
 import { getNextProject, getProject, projects } from "@/content/projects";
 import { pageMetadata } from "@/content/seo";
-import { requireFullSite } from "@/lib/theme";
+import { requireFullSite, theme } from "@/lib/theme";
 
 export function generateStaticParams() {
   return projects.map(({ slug }) => ({ slug }));
@@ -32,40 +34,88 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
   const next = getNextProject(slug);
 
-  return (
-    <PageStack>
-      <PageIntro
-        back={{ href: "/projects", label: "Projects" }}
-        eyebrow={`Project · ${project.year}`}
-        title={project.name}
-        accent={project.tagline}
-      />
-      <Section title="Overview">
-        <DetailList items={project.overview} />
+  const overview = project.overview.filter(({ label }) => label !== "Impact");
+
+  const nextProject = (
+    <nav
+      aria-label="Next project"
+      className={`flex items-baseline justify-between gap-4 border-t border-line ${theme.grid ? "pt-6 lg:pl-column" : "pt-5"}`}
+    >
+      <span className="font-mono text-label tracking-section uppercase">Next project</span>
+      <span className="text-row">
+        <TextLink href={`/projects/${next.slug}`} tone="default">
+          {next.name}
+        </TextLink>
+      </span>
+    </nav>
+  );
+
+  const intro = (
+    <PageIntro
+      back={{ href: "/projects", label: "Projects" }}
+      eyebrow={`Project · ${project.year}`}
+      title={project.name}
+      accent={project.tagline}
+    />
+  );
+
+  const sections = (
+    <>
+      <Section title="Problem">
+        <p className="max-w-reading text-body text-pretty sm:text-body-lg">{project.problem}</p>
+      </Section>
+      <Section title="Results">
+        <MetricList items={project.results} />
+      </Section>
+      <Section title="Approach">
+        <p className="max-w-reading text-body text-pretty sm:text-body-lg">{project.approach}</p>
+        {project.code && <CodeBlock code={project.code} scroll />}
       </Section>
       {project.architecture && (
         <Section title="Architecture">
           <ArchitectureDiagram architecture={project.architecture} />
         </Section>
       )}
-      <Section title="Problem">
-        <p className="max-w-reading text-body text-pretty sm:text-body-lg">{project.problem}</p>
+      <Section title="Overview">
+        <DetailList items={overview} phoneLabel={30} labelWidth={theme.grid ? 30 : undefined} />
       </Section>
-      <Section title="Approach">
-        <p className="max-w-reading text-body text-pretty sm:text-body-lg">{project.approach}</p>
-        {project.code && <CodeBlock code={project.code} />}
-      </Section>
-      <Section title="Results">
-        <MetricList items={project.results} />
-      </Section>
-      <nav aria-label="Next project" className="flex items-baseline justify-between gap-4 border-t border-line pt-5">
-        <span className="font-mono text-label text-muted uppercase">Next project</span>
-        <span className="text-row">
-          <TextLink href={`/projects/${next.slug}`} tone="default">
-            {next.name}
-          </TextLink>
-        </span>
-      </nav>
+      {nextProject}
+    </>
+  );
+
+  if (theme.grid) {
+    return (
+      <PageStack>
+        {intro}
+        {sections}
+        <div className="flex flex-col gap-4 lg:pl-column">
+          <p className="font-mono text-label text-muted uppercase">Get in touch</p>
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <ButtonLink variant="solid" href={`mailto:${profile.email}`}>
+              Email me
+            </ButtonLink>
+            <ButtonLink href="/resume">View résumé</ButtonLink>
+          </div>
+        </div>
+      </PageStack>
+    );
+  }
+
+  return (
+    <PageStack>
+      {intro}
+      {sections}
+      <div className="flex flex-col gap-4">
+        <p className="font-mono text-label text-muted uppercase">Get in touch</p>
+        <div className="flex flex-col gap-2 sm:flex-row">
+          <ButtonLink variant="solid" href={`mailto:${profile.email}`} className="h-12">
+            Email me
+          </ButtonLink>
+          <ButtonLink href="/resume" className="h-12">
+            View résumé
+          </ButtonLink>
+        </div>
+      </div>
     </PageStack>
   );
 }

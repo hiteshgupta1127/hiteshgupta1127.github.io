@@ -13,13 +13,13 @@ export const metadata = pageMetadata({ path: "/uses", title: "Uses", description
 export default function UsesPage() {
   requireFullSite();
   return (
-    <PageStack density="dense">
+    <PageStack>
       <PageIntro eyebrow="Uses" title="What I work with." accent="the boring tools that never break.">
-        <p className="max-w-lead text-body text-pretty">{intro}</p>
+        <p className="max-w-lead text-body text-pretty sm:text-body-lg">{intro}</p>
       </PageIntro>
       {uses.map(({ title, items }) => (
         <Section key={title} title={title}>
-          <DetailList items={items} />
+          <DetailList items={items} phoneLabel={24} />
         </Section>
       ))}
     </PageStack>
