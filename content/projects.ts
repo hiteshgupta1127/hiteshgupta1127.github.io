@@ -1,6 +1,15 @@
-// Placeholder content from the V3.2 Figma designs. Replace with real projects.
+import type { Code } from "@/components/ui/code-block";
 
-export type ArchitectureNode = { name: string; detail: string };
+export type DiagramNode = { name: string; detail: string };
+
+/** One row of a diagram: nodes read left to right (top to bottom on phones). */
+export type DiagramFlow = {
+  label: string;
+  /** Each step is one node, or a group of nodes that share the previous step. */
+  steps: readonly (DiagramNode | readonly DiagramNode[])[];
+};
+
+export type Diagram = { title: string; caption: string; flows: readonly DiagramFlow[] };
 
 export type Project = {
   slug: string;
@@ -9,142 +18,232 @@ export type Project = {
   tagline: string;
   summary: string;
   stack: readonly string[];
+  /** Shorter summary and stack for the home page on phones. */
+  teaser?: { summary: string; stack: readonly string[] };
   highlight: string;
+  /** Grid layout: the one number shown on the home page card and in "Measured results". */
+  headline?: { value: string; label: string };
+  repo: string;
   overview: readonly { label: string; value: string }[];
   problem: string;
   approach: string;
-  code?: string;
-  architecture?: {
-    caption: string;
-    /** Each step is one node, or a group of nodes that share the previous step. */
-    steps: readonly (ArchitectureNode | readonly ArchitectureNode[])[];
-  };
+  code?: Code;
+  diagrams: readonly Diagram[];
   results: readonly { value: string; label: string }[];
 };
 
 export const projects: readonly Project[] = [
   {
-    slug: "ledgerline",
-    name: "Ledgerline",
+    slug: "incident-ops",
+    name: "IncidentOps",
     year: 2026,
-    tagline: "an event-sourced payments ledger.",
-    summary: "Double-entry ledger with exactly-once writes, built on Kafka and Postgres.",
-    stack: ["Java", "Spring Boot", "Kafka"],
-    highlight: "p99 38ms",
+    tagline: "An on-call agent that can't act alone.",
+    summary:
+      "An AI agent that investigates Kubernetes incidents and proposes one fix. A server-side gate refuses to run it until a human signs off.",
+    teaser: { summary: "An AI on-call agent for Kubernetes with a human approval gate.", stack: ["Java", "Python", "Kubernetes"] },
+    headline: { value: "21/21", label: "scenarios ended correctly" },
+    stack: ["Java 21", "Spring Boot", "Python", "Kubernetes", "MCP"],
+    highlight: "21/21 correct",
+    repo: "https://github.com/hiteshgupta1127/incident-ops",
     overview: [
-      { label: "Role", value: "Backend lead" },
-      { label: "Stack", value: "Java, Spring Boot, Kafka, Postgres" },
-      { label: "Timeline", value: "Jan — Jun 2026" },
-      { label: "Impact", value: "2.4k tx/s at p99 38ms" },
+      { label: "Role", value: "Author" },
+      { label: "Stack", value: "Java 21, Spring Boot, Python, Kubernetes, Prometheus, MCP" },
+      { label: "Timeline", value: "—" },
+      { label: "Impact", value: "Right fix in 21 of 21 evaluation runs" },
     ],
     problem:
-      "Retries from mobile clients and a flaky payment gateway caused roughly 1 in 40,000 payments to be applied twice. Each one meant a manual refund and an apology email.",
+      "On-call engineers spend most of an incident gathering evidence: which pods are failing, what the logs say, what changed. An LLM with cluster access can do that quickly, but one that can also act can act wrongly, on bad evidence or because an incident description told it to. A prompt saying “ask before changing anything” is a request, not a control.",
     approach:
-      "Every write carries an idempotency key. The ledger service stores the key and the resulting event in one Postgres transaction, then publishes to Kafka through an outbox. Replays become no-ops instead of incidents.",
-    code: `@PostMapping("/payments")
-public Payment create(@RequestHeader("Idempotency-Key") String key,
-                      @RequestBody PaymentRequest req) {
-    return ledger.applyOnce(key, req);   // exactly-once
-}`,
-    architecture: {
-      caption: "Write path with idempotency keys and a transactional outbox",
-      steps: [
-        { name: "Client", detail: "HTTPS" },
-        { name: "API Gateway", detail: "AWS" },
-        { name: "Ledger service", detail: "Spring Boot" },
-        { name: "Kafka", detail: "outbox" },
-        [
-          { name: "Postgres", detail: "ledger + keys" },
-          { name: "Redis", detail: "key cache" },
+      "The agent investigates and code executes. The model is only ever offered read tools, and it can propose one of three fixed actions: rollback, restart or scale. A human approves a specific fix by signing it with their own Ed25519 key, and the MCP server checks that signature on every write: this incident, this action, exactly these parameters, used once. If it can't reach incident-service, the answer is no. A separate verifier checks the result and escalates when the fix didn't work.",
+    diagrams: [
+      {
+        title: "System",
+        caption: "The model only sees read tools. Anything that changes the cluster goes through the approval gate.",
+        flows: [
+          {
+            label: "Detect",
+            steps: [
+              { name: "Shop services", detail: "Spring Boot + Postgres" },
+              { name: "Prometheus", detail: "7 alert rules" },
+              { name: "alert-handler", detail: "Alertmanager webhook" },
+              { name: "incident-service", detail: "incidents, timeline" },
+            ],
+          },
+          {
+            label: "Investigate",
+            steps: [
+              { name: "agent-runtime", detail: "polls open incidents" },
+              [
+                { name: "mcp-server", detail: "5 READ tools" },
+                { name: "LLM", detail: "OpenAI or mock" },
+              ],
+              { name: "Diagnosis", detail: "one of 3 actions" },
+            ],
+          },
+          {
+            label: "Act",
+            steps: [
+              { name: "Human", detail: "signs the approval" },
+              { name: "mcp-server", detail: "approval gate" },
+              { name: "Kubernetes", detail: "patch deployment" },
+              { name: "Verifier", detail: "pods and probes" },
+            ],
+          },
         ],
-      ],
-    },
+      },
+      {
+        title: "Approval gate",
+        caption: "Every write is checked from scratch. Nothing in the cluster holds a private key, so nothing in it can approve.",
+        flows: [
+          {
+            label: "Checked on every WRITE call",
+            steps: [
+              { name: "Signature", detail: "registered approver" },
+              { name: "Exact match", detail: "incident, action, params" },
+              { name: "Target", detail: "on the allowlist" },
+              { name: "One use", detail: "incident REMEDIATING" },
+            ],
+          },
+          {
+            label: "If all four pass",
+            steps: [
+              { name: "Execute", detail: "one write at a time" },
+              { name: "Audit", detail: "logged on the timeline" },
+            ],
+          },
+        ],
+      },
+      {
+        title: "Incident lifecycle",
+        caption: "Escalated and failed are reachable from any state that isn't final. Database incidents never get an automatic fix.",
+        flows: [
+          {
+            label: "Decide",
+            steps: [
+              { name: "OPEN", detail: "alert or failed order" },
+              { name: "INVESTIGATING", detail: "READ tools" },
+              { name: "DIAGNOSED", detail: "one proposed fix" },
+              { name: "AWAITING", detail: "human approval" },
+            ],
+          },
+          {
+            label: "Act",
+            steps: [
+              { name: "REMEDIATING", detail: "gate passed" },
+              { name: "VERIFYING", detail: "5 timed probes" },
+              { name: "RESOLVED", detail: "median 39 s" },
+            ],
+          },
+          {
+            label: "Otherwise",
+            steps: [
+              { name: "REJECTED", detail: "human said no" },
+              { name: "ESCALATED", detail: "fix didn't work" },
+              { name: "FAILED", detail: "investigation error" },
+            ],
+          },
+        ],
+      },
+    ],
     results: [
-      { value: "2.4k tx/s", label: "Throughput" },
-      { value: "38ms", label: "p99 latency" },
-      { value: "0", label: "Duplicates in 9 months" },
+      { value: "21/21", label: "Runs ended in the right state" },
+      { value: "14 s", label: "Median time to diagnosis" },
+      { value: "28/28", label: "Approval-gate checks passed" },
     ],
   },
   {
-    slug: "atlas-rag",
-    name: "Atlas RAG",
+    slug: "nanocache",
+    name: "NanoCache",
     year: 2026,
-    tagline: "grounded answers over internal docs.",
-    summary: "Grounded Q&A over 120k internal docs with hybrid search and citation checks.",
-    stack: ["Python", "FastAPI", "pgvector"],
-    highlight: "92% grounded",
+    tagline: "A sharded in-memory cache in Java.",
+    summary: "A key-value cache with per-segment locking, O(1) LRU eviction and TTL expiry, served over TCP on virtual threads.",
+    teaser: { summary: "A sharded in-memory cache with LRU eviction and TTL.", stack: ["Java 21", "StampedLock"] },
+    headline: { value: "O(1)", label: "get, put and eviction" },
+    stack: ["Java 21", "StampedLock", "Virtual threads"],
+    highlight: "16 segments",
+    repo: "https://github.com/hiteshgupta1127/nanocache",
     overview: [
-      { label: "Role", value: "Tech lead" },
-      { label: "Stack", value: "Python, FastAPI, pgvector, Claude API" },
-      { label: "Timeline", value: "Mar — Aug 2026" },
-      { label: "Impact", value: "92% of answers fully grounded" },
+      { label: "Role", value: "Author" },
+      { label: "Stack", value: "Java 21, StampedLock, virtual threads, JUnit 5" },
+      { label: "Timeline", value: "—" },
+      { label: "Impact", value: "Keys in different segments never contend" },
     ],
     problem:
-      "Engineers spent hours searching wikis and runbooks, and a first chatbot prototype answered confidently without sources.",
+      "A cache behind one lock turns every core into a queue. I wanted to see how far splitting the lock goes, and to be honest about where a read lock isn't enough.",
     approach:
-      "Hybrid keyword and vector search, a reranker, and a citation check that rejects any answer it can't trace back to a document.",
+      "Keys are hashed to one of 16 independent segments, each with its own HashMap, LRU list and StampedLock. A get has to move the key to the head of the LRU list, so it takes the write lock; the optimistic read is only safe for size(), which doesn't mutate anything. Expired entries are removed lazily on the next get. A small TCP server hands each client connection to a virtual thread.",
+    code: {
+      wide: `public Optional<V> get(K key) {
+    // A get reorders the LRU list, so it needs the write lock.
+    long stamp = lock.writeLock();
+    try {
+        CacheEntry<V> entry = map.get(key);
+        if (entry == null || entry.isExpired()) {
+            if (entry != null) {
+                map.remove(key);
+                policy.onRemove(key);
+            }
+            return Optional.empty();
+        }
+        policy.onAccess(key);
+        return Optional.of(entry.value());
+    } finally {
+        lock.unlockWrite(stamp);
+    }
+}`,
+      narrow: `public Optional<V> get(K key) {
+    // A get reorders the LRU
+    // list: write lock.
+    long stamp = lock.writeLock();
+    try {
+        CacheEntry<V> entry =
+            map.get(key);
+        if (entry == null
+            || entry.isExpired()) {
+            if (entry != null) {
+                map.remove(key);
+                policy.onRemove(key);
+            }
+            return Optional.empty();
+        }
+        policy.onAccess(key);
+        return Optional.of(
+            entry.value());
+    } finally {
+        lock.unlockWrite(stamp);
+    }
+}`,
+    },
+    diagrams: [
+      {
+        title: "Request path",
+        caption: "A key always lands in the same segment, so two keys in different segments never wait on each other.",
+        flows: [
+          {
+            label: "PUT and GET",
+            steps: [
+              { name: "Client", detail: "TCP, line protocol" },
+              { name: "Server", detail: "virtual thread each" },
+              { name: "Router", detail: "spread hash, mask" },
+              { name: "Segment", detail: "StampedLock + HashMap" },
+              [
+                { name: "LRU list", detail: "O(1) eviction" },
+                { name: "TTL", detail: "checked on get" },
+              ],
+            ],
+          },
+        ],
+      },
+    ],
     results: [
-      { value: "120k", label: "Documents indexed" },
-      { value: "1.2s", label: "p50 answer time" },
-      { value: "92%", label: "Grounded answers" },
-    ],
-  },
-  {
-    slug: "relay",
-    name: "Relay",
-    year: 2025,
-    tagline: "a multi-region rate limiter.",
-    summary: "Token-bucket rate limiter shared across three AWS regions.",
-    stack: ["Java", "Redis", "AWS"],
-    highlight: "−71% 429s",
-    overview: [
-      { label: "Role", value: "Backend engineer" },
-      { label: "Stack", value: "Java, Redis, AWS" },
-      { label: "Timeline", value: "Jul — Oct 2025" },
-      { label: "Impact", value: "71% fewer rejected requests" },
-    ],
-    problem:
-      "Per-region limits let heavy clients burst across regions while well-behaved clients were throttled.",
-    approach:
-      "A shared token bucket with regional Redis replicas and a small local budget, so checks stay fast and limits stay global.",
-    results: [
-      { value: "3", label: "Regions" },
-      { value: "−71%", label: "429 responses" },
-      { value: "9ms", label: "p99 check" },
-    ],
-  },
-  {
-    slug: "tracewise",
-    name: "Tracewise",
-    year: 2025,
-    tagline: "an eval harness for LLM features.",
-    summary: "Regression tests for LLM prompts that run on every pull request.",
-    stack: ["Python", "Lambda", "SQS"],
-    highlight: "1.8k evals / PR",
-    overview: [
-      { label: "Role", value: "Creator" },
-      { label: "Stack", value: "Python, AWS Lambda, SQS" },
-      { label: "Timeline", value: "2025 — ongoing" },
-      { label: "Impact", value: "Regressions caught before release" },
-    ],
-    problem: "Prompt changes shipped without tests, so quality regressions surfaced only in production.",
-    approach:
-      "Every pull request fans out about 1,800 eval cases to Lambda workers and blocks the merge when scores drop.",
-    results: [
-      { value: "1.8k", label: "Evals per PR" },
-      { value: "41s", label: "Suite time" },
-      { value: "3", label: "Regressions caught" },
+      { value: "16", label: "Independent lock segments" },
+      { value: "O(1)", label: "Get, put and eviction" },
+      { value: "8", label: "JUnit 5 tests, incl. concurrency" },
     ],
   },
 ];
 
-export const archive = [
-  { year: 2024, name: "Outboxer", description: "Spring Boot outbox" },
-  { year: 2024, name: "s3-sync-lite", description: "Python CLI" },
-  { year: 2023, name: "Queue Lens", description: "SQS DLQ inspector" },
-] as const;
-
-export const featuredProjects = projects.slice(0, 3);
+export const featuredProjects = projects;
 
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);

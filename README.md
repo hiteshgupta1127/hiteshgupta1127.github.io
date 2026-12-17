@@ -6,6 +6,6 @@ Also at [hiteshgupta.pages.dev](https://hiteshgupta.pages.dev).
 
 ## Say hello
 
-- Email: [hiteshgupta.swe@gmail.com](mailto:hiteshgupta.swe@gmail.com)
+- Email: [hitesh1127g@gmail.com](mailto:hitesh1127g@gmail.com)
 - LinkedIn: [hiteshgupta1127](https://www.linkedin.com/in/hiteshgupta1127)
 - GitHub: [hiteshgupta1127](https://github.com/hiteshgupta1127)

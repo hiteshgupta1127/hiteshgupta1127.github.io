@@ -1,4 +1,4 @@
-import { Geist_Mono, Inter, Instrument_Serif } from "next/font/google";
+import { Geist, Geist_Mono, Inter, Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
 
 export const inter = Inter({
   subsets: ["latin"],
@@ -21,6 +21,20 @@ export const geistMono = Geist_Mono({
   preload: false,
 });
 
-export const fontVariables = [inter, instrumentSerif, geistMono]
-  .map((font) => font.variable)
-  .join(" ");
+/** Headings with the "quiet" style (Figma T6). */
+export const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
+  display: "swap",
+  preload: false,
+});
+
+/** Body and headings with the "geist" style (Figma V7), in place of Inter. */
+export const geist = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist",
+  display: "swap",
+  preload: false,
+});
+
+export const fontVariables = [inter, instrumentSerif, geistMono].map((font) => font.variable).join(" ");

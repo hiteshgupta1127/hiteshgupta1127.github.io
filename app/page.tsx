@@ -1,13 +1,11 @@
 import { ContactCard } from "@/components/home/contact-card";
 import { ContactPrompt } from "@/components/home/contact-prompt";
-import { Intro } from "@/components/home/intro";
+import { OnePageIntro } from "@/components/home/intro";
+import { Hero, Section } from "@/components/layout";
 import { ProjectList } from "@/components/projects/project-card";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Aura } from "@/components/ui/aura";
 import { PageStack } from "@/components/ui/page-stack";
-import { Section } from "@/components/ui/section";
-import { PostList } from "@/components/writing/post-list";
-import { posts } from "@/content/posts";
 import { profile } from "@/content/profile";
 import { featuredProjects } from "@/content/projects";
 import { pageMetadata } from "@/content/seo";
@@ -32,26 +30,28 @@ export default function HomePage() {
     return (
       <>
         <JsonLd data={person} />
-        <Intro />
+        <OnePageIntro />
       </>
     );
   }
 
   return (
     <PageStack>
+      <span hidden data-home />
       <JsonLd data={person} />
       {theme.heroAura && <Aura />}
-      <Intro />
-      <Section title="Selected projects" action={{ href: "/projects", label: "View all" }}>
-        <ProjectList projects={featuredProjects} />
-      </Section>
-      <Section title="Writing" action={{ href: "/writing", label: "View all" }}>
-        <PostList posts={posts.slice(0, 4)} />
+      <Hero />
+      <Section
+        home
+        title="Selected projects"
+        action={{ href: "/projects", label: "View all", mobileLabel: "View all projects" }}
+      >
+        <ProjectList projects={featuredProjects} teaser />
       </Section>
       {theme.homeContact === "card" ? (
         <ContactCard />
       ) : (
-        <Section title="Contact">
+        <Section home title="Contact">
           <ContactPrompt />
         </Section>
       )}
