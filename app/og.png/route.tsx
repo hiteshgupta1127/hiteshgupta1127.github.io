@@ -26,40 +26,38 @@ const [serifRegular, serifItalic] = await Promise.all([
 
 export function GET() {
   return new ImageResponse(
-    (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "flex-end",
+        gap: 56,
+        width: "100%",
+        height: "100%",
+        padding: 88,
+        background: colors.canvas,
+      }}
+    >
+      <div style={{ display: "flex", flexDirection: "column", gap: 8, fontFamily: "Instrument Serif" }}>
+        <div style={{ fontSize: 128, lineHeight: 1, letterSpacing: "-0.02em", color: colors.foreground }}>
+          {profile.name}
+        </div>
+        <div style={{ fontSize: 56, fontStyle: "italic", color: colors.muted }}>{`${profile.role}.`}</div>
+      </div>
+
       <div
         style={{
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "flex-end",
-          gap: 56,
-          width: "100%",
-          height: "100%",
-          padding: 88,
-          background: colors.canvas,
+          paddingTop: 28,
+          borderTop: `1px solid ${colors.line}`,
+          fontSize: 24,
+          letterSpacing: "0.04em",
+          color: colors.muted,
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column", gap: 8, fontFamily: "Instrument Serif" }}>
-          <div style={{ fontSize: 128, lineHeight: 1, letterSpacing: "-0.02em", color: colors.foreground }}>
-            {profile.name}
-          </div>
-          <div style={{ fontSize: 56, fontStyle: "italic", color: colors.muted }}>{`${profile.role}.`}</div>
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            paddingTop: 28,
-            borderTop: `1px solid ${colors.line}`,
-            fontSize: 24,
-            letterSpacing: "0.04em",
-            color: colors.muted,
-          }}
-        >
-          {new URL(profile.url).host}
-        </div>
+        {new URL(profile.url).host}
       </div>
-    ),
+    </div>,
     {
       width: shareImage.width,
       height: shareImage.height,
