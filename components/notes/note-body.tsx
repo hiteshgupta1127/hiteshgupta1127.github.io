@@ -2,9 +2,19 @@ import { CodeBlock } from "@/components/ui/code-block";
 import { Quote } from "@/components/ui/quote";
 import type { NoteBlock } from "@/content/notes";
 import { slugify } from "@/lib/format";
-import { theme } from "@/lib/theme";
+import { byLayout } from "@/lib/theme";
 
 type Variant = "short" | "long";
+
+const layoutStyles = byLayout({
+  column: { paragraph: "", heading: "sm:text-doc-heading", subheading: "sm:text-subheading", body: "" },
+  grid: {
+    paragraph: "max-w-reading",
+    heading: "sm:text-essay-heading",
+    subheading: "max-w-measure sm:text-essay-heading",
+    body: "lg:pl-column",
+  },
+});
 
 function Table({ columns, rows }: { columns: readonly string[]; rows: readonly (readonly string[])[] }) {
   return (
@@ -46,7 +56,7 @@ function BlockView({ block, variant }: { block: NoteBlock; variant: Variant }) {
           className={
             variant === "long"
               ? "reader-text text-pretty"
-              : `text-body text-pretty sm:text-body-lg ${theme.grid ? "max-w-reading" : ""}`
+              : `text-body text-pretty sm:text-body-lg ${layoutStyles.paragraph}`
           }
         >
           {block.text}
@@ -56,7 +66,7 @@ function BlockView({ block, variant }: { block: NoteBlock; variant: Variant }) {
       return (
         <h2
           id={slugify(block.text)}
-          className={`mt-5 border-t border-line pt-6 font-serif text-subheading ${theme.grid ? "sm:text-essay-heading" : "sm:text-doc-heading"}`}
+          className={`mt-5 border-t border-line pt-6 font-serif text-subheading ${layoutStyles.heading}`}
         >
           {block.text}
         </h2>
@@ -66,10 +76,8 @@ function BlockView({ block, variant }: { block: NoteBlock; variant: Variant }) {
         <h3 id={slugify(block.text)} className="mt-3 text-doc-subheading font-semibold">
           {block.text}
         </h3>
-      ) : theme.grid ? (
-        <h2 className="max-w-measure text-subheading-sm font-medium sm:text-essay-heading">{block.text}</h2>
       ) : (
-        <h2 className="text-subheading-sm font-medium sm:text-subheading">{block.text}</h2>
+        <h2 className={`text-subheading-sm font-medium ${layoutStyles.subheading}`}>{block.text}</h2>
       );
     case "quote":
       return <Quote>{block.text}</Quote>;
@@ -88,7 +96,7 @@ function BlockView({ block, variant }: { block: NoteBlock; variant: Variant }) {
 
 export function NoteBody({ blocks, variant = "short" }: { blocks: readonly NoteBlock[]; variant?: Variant }) {
   return (
-    <div className={`flex flex-col gap-6 ${theme.grid && variant === "short" ? "lg:pl-column" : ""}`}>
+    <div className={`flex flex-col gap-6 ${variant === "short" ? layoutStyles.body : ""}`}>
       {blocks.map((block, index) => (
         <BlockView key={index} block={block} variant={variant} />
       ))}

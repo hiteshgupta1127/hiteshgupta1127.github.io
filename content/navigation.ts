@@ -6,18 +6,18 @@ export const primaryNav = [
   { href: "/notes", label: "Notes" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
-  { href: "/resume", label: "Résumé" },
+  { href: "/resume", label: "Resume" },
 ] as const satisfies readonly NavItem[];
 
-/** The phone menu lists Résumé before Contact (Figma), the header nav the other way round. */
+/** The phone menu lists Resume before Contact (Figma), the header nav the other way round. */
 export const menuNav = [
   ...primaryNav.slice(0, 4),
-  { href: "/resume", label: "Résumé" },
+  { href: "/resume", label: "Resume" },
   { href: "/contact", label: "Contact" },
 ] as const satisfies readonly NavItem[];
 
 export const secondaryNav = [
-  { href: "/resume", label: "Résumé" },
+  { href: "/resume", label: "Resume" },
   { href: "/now", label: "Now" },
   { href: "/lab", label: "Lab" },
   { href: "/more", label: "More" },
@@ -31,7 +31,7 @@ export const moreNav = [
   {
     title: "Career",
     items: [
-      { href: "/resume", label: "Résumé", description: "Experience, skills and education" },
+      { href: "/resume", label: "Resume", description: "Experience, skills and education" },
       { href: "/certifications", label: "Certifications", description: "AWS, Java and courses, with links to verify" },
       { href: "/recommendations", label: "Recommendations", description: "Notes from managers and teammates" },
     ],

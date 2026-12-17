@@ -1,14 +1,13 @@
 import { notFound } from "next/navigation";
 
+import { PageIntro, Section } from "@/components/layout";
 import { JsonLd } from "@/components/seo/json-ld";
 import { LibrarySidebar } from "@/components/notes/library-sidebar";
 import { LongNote } from "@/components/notes/long-note";
 import { NoteBody } from "@/components/notes/note-body";
 import { NoteRows } from "@/components/notes/note-list";
 import { AppLink } from "@/components/ui/app-link";
-import { PageIntro } from "@/components/ui/page-intro";
 import { PageStack } from "@/components/ui/page-stack";
-import { Section } from "@/components/ui/section";
 import { getNote, getNoteOutline, getRelatedNotes, notes, type Note } from "@/content/notes";
 import { profile } from "@/content/profile";
 import { pageMetadata } from "@/content/seo";
@@ -37,7 +36,7 @@ function Chapter({
   const content = (
     <>
       <span className="font-mono text-tiny text-muted uppercase">
-        {direction} {direction === "Previous" ? "←" : "→"}
+        {direction}
       </span>
       <span className="text-secondary font-medium">{chapter.title}</span>
     </>

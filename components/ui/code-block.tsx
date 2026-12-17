@@ -3,10 +3,13 @@ import java from "highlight.js/lib/languages/java";
 import plaintext from "highlight.js/lib/languages/plaintext";
 
 import { CodeFrame } from "@/components/ui/code-frame";
-import { theme } from "@/lib/theme";
+import { byLayout } from "@/lib/theme";
 
 hljs.registerLanguage("java", java);
 hljs.registerLanguage("plaintext", plaintext);
+
+/** The grid layout stops a block at the reading measure. */
+const readingWidth = byLayout({ column: "", grid: "max-w-measure" });
 
 /** A plain string, or two layouts of the same snippet: `narrow` is reflowed to fit a phone without scrolling. */
 export type Code = string | { wide: string; narrow: string };
@@ -26,7 +29,7 @@ type CodeBlockProps = {
 };
 
 export function CodeBlock({ code, language = "Java", fill = false, scroll = false }: CodeBlockProps) {
-  const width = theme.grid && !fill ? "max-w-measure" : "";
+  const width = fill ? "" : readingWidth;
 
   function frame(source: string, className = "") {
     const { value } = hljs.highlight(source, { language: grammars[language] });

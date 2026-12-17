@@ -1,23 +1,23 @@
 /** Single source of truth for personal details shown across the site. */
 export const profile = {
   name: "Hitesh Gupta",
-  role: "Backend engineer",
+  role: "Software engineer",
   /** Home hero (full site): the role line and the one-sentence pitch under it. */
-  tagline: "Backend engineer: Java, Spring Boot, AWS",
+  tagline: "Software engineer: Java, Spring Boot, AWS",
   /** Grid layout: the hero's eyebrow and role line. */
   availability: "Open to backend and AI roles",
-  taglineGrid: "Backend and AI engineer: Java, Spring Boot, AWS",
+  taglineGrid: "Software engineer, backend and AI: Java, Spring Boot, AWS",
   pitch: "I build reliable distributed systems and ship LLM‑powered products.",
-  location: "Bengaluru, IN",
+  location: "Pune, IN",
   /** The one-page site's intro. */
   bio: "I architect and design distributed backend systems, building them with Java and Spring Boot. I work with AWS and Python, and build LLM‑powered products on top of model APIs.",
   /** Search and social snippet; kept under ~155 characters so it isn't cut off. */
   description:
-    "Backend engineer building distributed systems with Java, Spring Boot and AWS, and LLM-powered products on model APIs.",
+    "Software engineer building distributed systems with Java, Spring Boot and AWS, and LLM-powered products on model APIs.",
   skills: ["Java", "Spring Boot", "AWS", "Python", "Distributed systems", "LLM applications"],
   url: "https://hiteshgupta.pages.dev",
-  email: "hiteshgupta.swe@gmail.com",
-  /** Put the file in public/ under this name; the Résumé page links to it. */
+  email: "hitesh1127g@gmail.com",
+  /** Put the file in public/ under this name; the Resume page links to it. */
   resumePdf: "/hitesh-gupta-resume.pdf",
   links: {
     github: "https://github.com/hiteshgupta1127",

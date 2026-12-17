@@ -1,7 +1,6 @@
+import { PageIntro, Section } from "@/components/layout";
 import { CardGrid } from "@/components/ui/card-grid";
-import { PageIntro } from "@/components/ui/page-intro";
 import { PageStack } from "@/components/ui/page-stack";
-import { Section } from "@/components/ui/section";
 import { pageMetadata } from "@/content/seo";
 import { talks } from "@/content/talks";
 import { requireFullSite } from "@/lib/theme";

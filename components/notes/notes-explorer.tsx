@@ -3,23 +3,35 @@
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 
+import { PageIntro, RecentToggle, SearchIcon, Section } from "@/components/layout";
 import { NoteCards, NoteResults, NoteRows } from "@/components/notes/note-list";
-import { PageIntro } from "@/components/ui/page-intro";
 import { PageStack } from "@/components/ui/page-stack";
-import { theme } from "@/lib/theme";
-import { Section } from "@/components/ui/section";
+import { byLayout } from "@/lib/theme";
 import { noteTopics, pinnedNotes, recentNotes, searchNotes } from "@/content/notes";
 
 const topics = ["All", ...noteTopics] as const;
 const recentCount = 5;
 
-const chip = theme.grid
-  ? "inline-flex h-11 cursor-pointer items-center rounded-full px-6 text-control font-medium transition-colors"
-  : "inline-flex h-10 cursor-pointer items-center rounded-full px-5 text-control font-medium transition-colors";
+const layoutStyles = byLayout({
+  column: {
+    chip: "h-10 px-5",
+    chipOn: "bg-foreground text-canvas",
+    search: "",
+    input: "border-line px-4",
+    clear: "",
+  },
+  grid: {
+    chip: "h-11 px-6",
+    chipOn: "border border-line-strong bg-subtle text-foreground",
+    search: "max-w-measure",
+    input: "border-line-control pr-4 pl-11",
+    clear: "h-12",
+  },
+});
+
+const chip = `inline-flex cursor-pointer items-center rounded-full text-control font-medium transition-colors ${layoutStyles.chip}`;
 const chipStyles = {
-  on: theme.grid
-    ? `${chip} border border-line-strong bg-subtle text-foreground`
-    : `${chip} bg-foreground text-canvas`,
+  on: `${chip} ${layoutStyles.chipOn}`,
   off: `${chip} border border-line-control text-foreground hover:bg-subtle`,
 };
 
@@ -50,28 +62,15 @@ export function NotesExplorerView({ intro, initialQuery = "", initialTopic = "Al
 
   const controls = (
     <>
-      <div className={`relative w-full ${theme.grid ? "max-w-measure" : ""}`}>
-        {theme.grid && (
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted"
-          >
-            <circle cx="7" cy="7" r="4.5" />
-            <path d="m10.5 10.5 3 3" />
-          </svg>
-        )}
+      <div className={`relative w-full ${layoutStyles.search}`}>
+        <SearchIcon />
         <input
           type="search"
           value={query}
           onChange={(event) => update(event.target.value, topic)}
           placeholder="Search notes"
           aria-label="Search notes"
-          className={`h-11 w-full rounded-control border bg-surface text-row placeholder:text-muted ${theme.grid ? "border-line-control pr-4 pl-11" : "border-line px-4"}`}
+          className={`h-11 w-full rounded-control border bg-surface text-row placeholder:text-muted ${layoutStyles.input}`}
         />
       </div>
       <ul
@@ -112,7 +111,7 @@ export function NotesExplorerView({ intro, initialQuery = "", initialTopic = "Al
                 <button
                   type="button"
                   onClick={() => update("", "All")}
-                  className={theme.grid ? `${chipStyles.off} h-12` : chipStyles.off}
+                  className={`${chipStyles.off} ${layoutStyles.clear}`}
                 >
                   Clear search
                 </button>
@@ -141,28 +140,9 @@ export function NotesExplorerView({ intro, initialQuery = "", initialTopic = "Al
       <Section
         title="Recent"
         aside={
-          recentNotes.length > recentCount &&
-          (theme.grid ? (
-            <button
-              type="button"
-              aria-expanded={showAll}
-              onClick={() => setShowAll(!showAll)}
-              className="inline-flex w-fit cursor-pointer items-center gap-1.5 max-sm:-my-3 max-sm:min-h-11 text-small text-muted underline-offset-4 transition-colors hover:text-foreground hover:underline"
-            >
-              {showAll ? "Fewer notes" : "All notes"}
-              <span aria-hidden="true">→</span>
-            </button>
-          ) : (
-            <button
-              type="button"
-              aria-expanded={showAll}
-              aria-label={showAll ? "Show recent notes only" : "Show all notes"}
-              onClick={() => setShowAll(!showAll)}
-              className={`cursor-pointer text-small text-muted transition-transform hover:text-foreground ${showAll ? "rotate-90" : ""}`}
-            >
-              →
-            </button>
-          ))
+          recentNotes.length > recentCount && (
+            <RecentToggle expanded={showAll} onToggle={() => setShowAll(!showAll)} />
+          )
         }
       >
         <NoteRows notes={showAll ? recentNotes : recentNotes.slice(0, recentCount)} />

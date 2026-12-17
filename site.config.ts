@@ -17,7 +17,7 @@ import type { SiteConfig } from "@/lib/theme";
  * See lib/theme.ts for what each choice changes.
  */
 export const siteConfig: SiteConfig = {
-  style: "classic",
+  style: "geist",
   layout: "column",
   gradient: false,
   fullSite: true,

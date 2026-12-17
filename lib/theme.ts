@@ -42,6 +42,11 @@ function resolveTheme({ style, layout, gradient, fullSite }: SiteConfig): Theme 
 
 export const theme: Theme = resolveTheme(siteConfig);
 
+/** The value for the active layout, so a component lists its column and grid styles side by side. */
+export function byLayout<T>(variants: { column: T; grid: T }): T {
+  return variants[siteConfig.layout];
+}
+
 /** Call first in any page beyond the home page: one-page themes build it as a 404. */
 export function requireFullSite() {
   if (!theme.fullSite) notFound();

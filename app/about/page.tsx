@@ -1,14 +1,10 @@
-import { Portrait } from "@/components/about/portrait";
+import { AboutHeader, Section } from "@/components/layout";
 import { DetailList } from "@/components/ui/detail-list";
-import { Eyebrow } from "@/components/ui/eyebrow";
-import { PageIntro } from "@/components/ui/page-intro";
 import { PageStack } from "@/components/ui/page-stack";
-import { Quote } from "@/components/ui/quote";
-import { Section } from "@/components/ui/section";
 import { about, aboutNow, aboutStack } from "@/content/about";
 import { jobs } from "@/content/experience";
 import { pageMetadata } from "@/content/seo";
-import { requireFullSite, theme } from "@/lib/theme";
+import { requireFullSite } from "@/lib/theme";
 
 export const metadata = pageMetadata({ path: "/about", title: "About", description: about.intro });
 
@@ -18,23 +14,7 @@ export default function AboutPage() {
   requireFullSite();
   return (
     <PageStack>
-      {theme.grid ? (
-        <header className="flex flex-col gap-8">
-          <Portrait />
-          <Eyebrow>About</Eyebrow>
-          <h1 className="text-title-page-sm font-light sm:text-title-page">{about.headline}</h1>
-          <p className="max-w-lead text-body text-pretty sm:text-body-lg">{about.intro}</p>
-          <Quote>{about.quote}</Quote>
-        </header>
-      ) : (
-        <div className="flex flex-col gap-7">
-          <Portrait />
-          <PageIntro eyebrow="About" title={about.headline} gap="gap-7">
-            <p className="max-w-lead text-body text-pretty sm:text-body-lg">{about.intro}</p>
-            <Quote>{about.quote}</Quote>
-          </PageIntro>
-        </div>
-      )}
+      <AboutHeader headline={about.headline} intro={about.intro} quote={about.quote} />
       <Section title="Experience">
         <DetailList items={experience} />
       </Section>

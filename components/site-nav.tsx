@@ -3,12 +3,33 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { MenuContact } from "@/components/layout";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { AppLink } from "@/components/ui/app-link";
-import { ButtonLink } from "@/components/ui/button-link";
 import { menuMore, menuNav, primaryNav } from "@/content/navigation";
 import { profile } from "@/content/profile";
-import { theme } from "@/lib/theme";
+import { byLayout } from "@/lib/theme";
+
+const layoutStyles = byLayout({
+  column: {
+    wrap: "gap-7",
+    list: "gap-7",
+    link: "underline-offset-4",
+    largeToggle: false,
+    menu: "gap-10 pb-10",
+    menuToggle: "",
+    menuLink: "py-3.5",
+  },
+  grid: {
+    wrap: "gap-4 lg:my-0 lg:gap-8",
+    list: "gap-4 lg:gap-8",
+    link: "",
+    largeToggle: true,
+    menu: "gap-12 pb-12",
+    menuToggle: "-my-2.5",
+    menuLink: "py-2",
+  },
+});
 
 function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -16,7 +37,6 @@ function isActive(pathname: string, href: string) {
 
 /** Full-screen menu for phones: big main links, a grid of the rest, and contact at the bottom. */
 function MobileMenu({ pathname, onClose }: { pathname: string; onClose: () => void }) {
-  const grid = theme.grid;
   useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => event.key === "Escape" && onClose();
     document.addEventListener("keydown", closeOnEscape);
@@ -29,12 +49,12 @@ function MobileMenu({ pathname, onClose }: { pathname: string; onClose: () => vo
 
   return (
     <div id="site-menu" className="fixed inset-0 z-50 overflow-y-auto bg-canvas px-6 sm:hidden">
-      <div className={`flex min-h-full flex-col pt-6 ${grid ? "gap-12 pb-12" : "gap-10 pb-10"}`}>
+      <div className={`flex min-h-full flex-col pt-6 ${layoutStyles.menu}`}>
         <div className="flex items-center justify-between">
           <AppLink href="/" className="text-secondary" onClick={onClose}>
             {profile.name}
           </AppLink>
-          <div className={`flex items-center gap-4 ${grid ? "-my-2.5" : ""}`}>
+          <div className={`flex items-center gap-4 ${layoutStyles.menuToggle}`}>
             <ThemeToggle />
             <button type="button" onClick={onClose} className="min-h-11 cursor-pointer text-small text-foreground">
               Close
@@ -50,12 +70,9 @@ function MobileMenu({ pathname, onClose }: { pathname: string; onClose: () => vo
                   href={href}
                   onClick={onClose}
                   aria-current={isActive(pathname, href) ? "page" : undefined}
-                  className={`flex items-center justify-between border-b border-line text-callout font-light ${grid ? "py-2" : "py-3.5"}`}
+                  className={`flex items-center justify-between border-b border-line text-callout font-light ${layoutStyles.menuLink}`}
                 >
                   {label}
-                  <span aria-hidden="true" className="text-body text-muted">
-                    →
-                  </span>
                 </AppLink>
               </li>
             ))}
@@ -80,45 +97,7 @@ function MobileMenu({ pathname, onClose }: { pathname: string; onClose: () => vo
           </ul>
         </div>
 
-        {grid ? (
-          <div className="flex flex-col gap-12 border-t border-line pt-12">
-            <div className="flex items-center justify-between gap-2">
-              <ButtonLink variant="solid" href={`mailto:${profile.email}`}>
-                Email me
-              </ButtonLink>
-              <ul className="flex gap-6 text-small text-muted">
-                <li>
-                  <AppLink href={profile.links.github} className="-my-3 flex min-h-11 items-center">
-                    GitHub
-                  </AppLink>
-                </li>
-                <li>
-                  <AppLink href={profile.links.linkedin} className="-my-3 flex min-h-11 items-center">
-                    LinkedIn
-                  </AppLink>
-                </li>
-              </ul>
-            </div>
-          </div>
-        ) : (
-          <div className="mt-auto flex items-center justify-between gap-2 pt-10">
-            <ButtonLink variant="solid" href={`mailto:${profile.email}`}>
-              Email me
-            </ButtonLink>
-            <ul className="flex gap-5 text-small text-muted">
-              <li>
-                <AppLink href={profile.links.github} className="-my-3 flex min-h-11 items-center">
-                  GitHub
-                </AppLink>
-              </li>
-              <li>
-                <AppLink href={profile.links.linkedin} className="-my-3 flex min-h-11 items-center">
-                  LinkedIn
-                </AppLink>
-              </li>
-            </ul>
-          </div>
-        )}
+        <MenuContact />
       </div>
     </div>
   );
@@ -143,51 +122,27 @@ export function SiteNavLinks({ pathname, strongOnHome = false }: SiteNavProps & 
 
   return (
     <>
-      {theme.grid ? (
-        <div className="hidden items-center gap-4 sm:-my-2 sm:flex lg:my-0 lg:gap-8">
-          <nav aria-label="Main">
-            <ul className="flex items-center gap-4 lg:gap-8">
-              {primaryNav.map(({ href, label }) => {
-                const active = isActive(pathname, href);
-                return (
-                  <li key={href}>
-                    <AppLink
-                      href={href}
-                      aria-current={active ? "page" : undefined}
-                      className={`text-small transition-colors hover:text-foreground ${active ? "font-medium text-foreground" : idle}`}
-                    >
-                      {label}
-                    </AppLink>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-          <ThemeToggle large />
-        </div>
-      ) : (
-        <div className="hidden items-center gap-7 sm:-my-2 sm:flex">
-          <nav aria-label="Main">
-            <ul className="flex items-center gap-7">
-              {primaryNav.map(({ href, label }) => {
-                const active = isActive(pathname, href);
-                return (
-                  <li key={href}>
-                    <AppLink
-                      href={href}
-                      aria-current={active ? "page" : undefined}
-                      className={`text-small underline-offset-4 transition-colors hover:text-foreground ${active ? "font-medium text-foreground" : idle}`}
-                    >
-                      {label}
-                    </AppLink>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-          <ThemeToggle />
-        </div>
-      )}
+      <div className={`hidden items-center sm:-my-2 sm:flex ${layoutStyles.wrap}`}>
+        <nav aria-label="Main">
+          <ul className={`flex items-center ${layoutStyles.list}`}>
+            {primaryNav.map(({ href, label }) => {
+              const active = isActive(pathname, href);
+              return (
+                <li key={href}>
+                  <AppLink
+                    href={href}
+                    aria-current={active ? "page" : undefined}
+                    className={`text-small transition-colors hover:text-foreground ${layoutStyles.link} ${active ? "font-medium text-foreground" : idle}`}
+                  >
+                    {label}
+                  </AppLink>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+        <ThemeToggle large={layoutStyles.largeToggle} />
+      </div>
 
       <div className="-my-2.5 flex items-center gap-4 sm:hidden">
         <ThemeToggle />

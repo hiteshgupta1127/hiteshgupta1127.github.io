@@ -1,12 +1,19 @@
 import { AppLink, type AppLinkProps } from "@/components/ui/app-link";
-import { theme } from "@/lib/theme";
+import { byLayout } from "@/lib/theme";
 
-const base =
-  "inline-flex h-11 items-center justify-center rounded-full px-5 text-control font-medium transition-colors sm:h-10";
+const layoutStyles = byLayout({
+  column: {
+    button: "h-11 px-5 sm:h-10",
+    row: "flex flex-wrap gap-3",
+  },
+  /** Grid layout: 48px tall at every size. */
+  grid: {
+    button: "h-12 px-6",
+    row: "flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-4",
+  },
+});
 
-/** Grid layout: 48px tall at every size. */
-const baseGrid =
-  "inline-flex h-12 items-center justify-center rounded-full px-6 text-control font-medium transition-colors";
+const base = "inline-flex items-center justify-center rounded-full text-control font-medium transition-colors";
 
 const variants = {
   solid: "bg-foreground text-canvas hover:bg-foreground/90",
@@ -18,7 +25,7 @@ type ButtonLinkProps = AppLinkProps & { variant?: keyof typeof variants };
 export function ButtonLink({ variant = "outline", className, children, ...props }: ButtonLinkProps) {
   return (
     <AppLink
-      className={[theme.grid ? baseGrid : base, variants[variant], className].filter(Boolean).join(" ")}
+      className={[base, layoutStyles.button, variants[variant], className].filter(Boolean).join(" ")}
       {...props}
     >
       <span className="text-trim-cap">{children}</span>
@@ -27,6 +34,5 @@ export function ButtonLink({ variant = "outline", className, children, ...props 
 }
 
 export function ButtonRow({ children }: { children: React.ReactNode }) {
-  if (theme.grid) return <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-4">{children}</div>;
-  return <div className="flex flex-wrap gap-3">{children}</div>;
+  return <div className={layoutStyles.row}>{children}</div>;
 }

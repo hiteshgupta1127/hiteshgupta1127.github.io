@@ -4,9 +4,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { TextLink } from "@/components/ui/text-link";
 import { slugify } from "@/lib/format";
-import { theme } from "@/lib/theme";
+import { byLayout } from "@/lib/theme";
 
 const storageKey = "reader";
+
+const captionSize = byLayout({ column: "text-tiny", grid: "text-label" });
+const outlineSize = byLayout({ column: "text-caption", grid: "text-small" });
 
 const options = {
   size: { label: "Text size", values: { "A−": "1rem", A: "1.0625rem", "A+": "1.125rem", "A++": "1.25rem" } },
@@ -38,7 +41,7 @@ function Segmented<K extends keyof Settings>({
   const choices = Object.keys(options[name].values) as Settings[K][];
   return (
     <fieldset className="flex flex-col gap-1.5">
-      <legend className={`pb-1.5 font-mono text-muted uppercase ${theme.grid ? "text-label" : "text-tiny"}`}>
+      <legend className={`pb-1.5 font-mono text-muted uppercase ${captionSize}`}>
         {options[name].label}
       </legend>
       <div className="flex rounded-control bg-subtle p-1">
@@ -142,7 +145,7 @@ export function LongNote({ back, eyebrow, title, readingMinutes, outline, sideba
       <article ref={articleRef} style={style} className="reader-measure flex flex-col">
         <div className="flex items-center justify-between gap-4">
           <p className="text-small">
-            <TextLink href={back.href} direction="back">
+            <TextLink href={back.href}>
               {back.label}
             </TextLink>
           </p>
@@ -200,7 +203,7 @@ export function LongNote({ back, eyebrow, title, readingMinutes, outline, sideba
       {!focus && (
         <>
           <nav aria-label="On this page" className="left-toc fixed top-52 hidden w-50 xl:block">
-            <p className={`pb-3.5 font-mono text-muted uppercase ${theme.grid ? "text-label" : "text-tiny"}`}>
+            <p className={`pb-3.5 font-mono text-muted uppercase ${captionSize}`}>
               On this page
             </p>
             <ul className="flex flex-col gap-3 border-l border-line pl-3.5">
@@ -209,7 +212,7 @@ export function LongNote({ back, eyebrow, title, readingMinutes, outline, sideba
                   <a
                     href={`#${slugify(text)}`}
                     aria-current={index === active ? "location" : undefined}
-                    className={`block transition-colors ${theme.grid ? "text-small" : "text-caption"} hover:text-foreground ${index === active ? "font-medium" : "text-muted"}`}
+                    className={`block transition-colors ${outlineSize} hover:text-foreground ${index === active ? "font-medium" : "text-muted"}`}
                   >
                     {label}
                   </a>

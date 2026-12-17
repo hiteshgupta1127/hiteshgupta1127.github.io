@@ -1,11 +1,10 @@
+import { PageIntro, Section } from "@/components/layout";
 import { ButtonLink, ButtonRow } from "@/components/ui/button-link";
 import { LinkList } from "@/components/ui/link-list";
-import { PageIntro } from "@/components/ui/page-intro";
 import { PageStack } from "@/components/ui/page-stack";
-import { Section } from "@/components/ui/section";
 import { profile } from "@/content/profile";
 import { pageMetadata } from "@/content/seo";
-import { requireFullSite, theme } from "@/lib/theme";
+import { byLayout, requireFullSite } from "@/lib/theme";
 
 const intro =
   "Open to backend and AI engineering roles, and the occasional contract. Email is the fastest way to reach me.";
@@ -16,8 +15,10 @@ const channels = [
   { label: "Email", value: profile.email, href: `mailto:${profile.email}` },
   { label: "GitHub", value: profile.links.github.replace("https://", ""), href: profile.links.github },
   { label: "LinkedIn", value: profile.links.linkedin.replace("https://www.", ""), href: profile.links.linkedin },
-  { label: "Résumé", value: "Experience, skills and education", href: "/resume" },
+  { label: "Resume", value: "Experience, skills and education", href: "/resume" },
 ];
+
+const buttonSpacing = byLayout({ column: "", grid: "pt-2" });
 
 export default function ContactPage() {
   requireFullSite();
@@ -28,12 +29,12 @@ export default function ContactPage() {
       </PageIntro>
       <Section title="Elsewhere">
         <LinkList items={channels} />
-        <div className={theme.grid ? "pt-2" : undefined}>
+        <div className={buttonSpacing}>
           <ButtonRow>
             <ButtonLink variant="solid" href={`mailto:${profile.email}`}>
               Email me
             </ButtonLink>
-            <ButtonLink href="/resume">View résumé</ButtonLink>
+            <ButtonLink href="/resume">View resume</ButtonLink>
           </ButtonRow>
         </div>
       </Section>

@@ -1,7 +1,6 @@
+import { PageIntro, Section } from "@/components/layout";
 import { LinkList } from "@/components/ui/link-list";
-import { PageIntro } from "@/components/ui/page-intro";
 import { PageStack } from "@/components/ui/page-stack";
-import { Section } from "@/components/ui/section";
 import { moreNav } from "@/content/navigation";
 import { pageMetadata } from "@/content/seo";
 import { requireFullSite } from "@/lib/theme";

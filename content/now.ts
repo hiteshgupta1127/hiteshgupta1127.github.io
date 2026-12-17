@@ -17,5 +17,5 @@ export const now = {
     { label: "Book", value: "A Philosophy of Software Design", meta: "Ousterhout" },
     { label: "Paper", value: "Spanner", meta: "Corbett et al." },
   ],
-  life: "Based in Bengaluru. Walking 8k steps a day, mostly succeeding. Saying no to new side projects until Tracewise ships.",
+  life: "Based in Pune. Walking 8k steps a day, mostly succeeding. Saying no to new side projects until Tracewise ships.",
 } as const;

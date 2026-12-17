@@ -1,11 +1,11 @@
 import { ContactCard } from "@/components/home/contact-card";
 import { ContactPrompt } from "@/components/home/contact-prompt";
-import { Intro, IntroGrid, OnePageIntro } from "@/components/home/intro";
+import { OnePageIntro } from "@/components/home/intro";
+import { Hero, Section } from "@/components/layout";
 import { ProjectList } from "@/components/projects/project-card";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Aura } from "@/components/ui/aura";
 import { PageStack } from "@/components/ui/page-stack";
-import { Section } from "@/components/ui/section";
 import { PostList } from "@/components/writing/post-list";
 import { posts } from "@/content/posts";
 import { profile } from "@/content/profile";
@@ -42,7 +42,7 @@ export default function HomePage() {
       <span hidden data-home />
       <JsonLd data={person} />
       {theme.heroAura && <Aura />}
-      {theme.grid ? <IntroGrid /> : <Intro />}
+      <Hero />
       <Section
         home
         title="Selected projects"

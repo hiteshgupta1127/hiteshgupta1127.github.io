@@ -1,6 +1,5 @@
-import { PageIntro } from "@/components/ui/page-intro";
+import { PageIntro, Section } from "@/components/layout";
 import { PageStack } from "@/components/ui/page-stack";
-import { Section } from "@/components/ui/section";
 import { PostList } from "@/components/writing/post-list";
 import { postsByYear } from "@/content/posts";
 import { pageMetadata } from "@/content/seo";

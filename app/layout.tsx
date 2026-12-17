@@ -6,7 +6,7 @@ import { palette } from "@/content/brand";
 import { profile } from "@/content/profile";
 import { baseOpenGraph, shareImage, siteTitle } from "@/content/seo";
 import { colorSchemeScript } from "@/lib/color-scheme";
-import { theme } from "@/lib/theme";
+import { byLayout, theme } from "@/lib/theme";
 
 import { fontVariables, geist, jakarta } from "./fonts";
 import "./globals.css";
@@ -67,24 +67,17 @@ function OnePageShell({ children }: { children: React.ReactNode }) {
   );
 }
 
-function FullSiteShell({ children }: { children: React.ReactNode }) {
-  if (theme.grid) {
-    return (
-      <div className="px-6 md:px-8">
-        <div className="mx-auto flex min-h-dvh max-w-tablet flex-col pt-4 pb-12 sm:pt-6 sm:pb-16 lg:max-w-wide">
-          <SiteHeader />
-          <main className="mt-12 mb-16 flex-1 sm:mt-16 sm:mb-24">{children}</main>
-          <SiteFooter />
-        </div>
-      </div>
-    );
-  }
+const shellStyles = byLayout({
+  column: { page: "lg:max-w-content", main: "pt-12 sm:pt-16" },
+  grid: { page: "pb-12 sm:pb-16 lg:max-w-wide", main: "mt-12 mb-16 sm:mt-16 sm:mb-24" },
+});
 
+function FullSiteShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="px-6 md:px-8">
-      <div className="mx-auto flex min-h-dvh max-w-tablet flex-col pt-4 sm:pt-6 lg:max-w-content">
+      <div className={`mx-auto flex min-h-dvh max-w-tablet flex-col pt-4 sm:pt-6 ${shellStyles.page}`}>
         <SiteHeader />
-        <main className="flex-1 pt-12 sm:pt-16">{children}</main>
+        <main className={`flex-1 ${shellStyles.main}`}>{children}</main>
         <SiteFooter />
       </div>
     </div>

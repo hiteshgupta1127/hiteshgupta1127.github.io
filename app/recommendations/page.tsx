@@ -1,13 +1,17 @@
-import { PageIntro } from "@/components/ui/page-intro";
+import { PageIntro, Section } from "@/components/layout";
 import { PageStack } from "@/components/ui/page-stack";
-import { Section } from "@/components/ui/section";
 import { recommendations } from "@/content/recommendations";
 import { pageMetadata } from "@/content/seo";
-import { requireFullSite, theme } from "@/lib/theme";
+import { byLayout, requireFullSite } from "@/lib/theme";
 
 const intro = "A few notes from managers and teammates. Full versions are on LinkedIn.";
 
 export const metadata = pageMetadata({ path: "/recommendations", title: "Recommendations", description: intro });
+
+const layoutStyles = byLayout({
+  column: { list: "max-w-reading pt-2", quote: "gap-3 pl-5" },
+  grid: { list: "pt-2 lg:pt-0", quote: "gap-4 pl-6" },
+});
 
 export default function RecommendationsPage() {
   requireFullSite();
@@ -17,11 +21,11 @@ export default function RecommendationsPage() {
         <p className="max-w-lead text-body text-pretty sm:text-body-lg">{intro}</p>
       </PageIntro>
       <Section title="From LinkedIn">
-        <ul className={theme.grid ? "flex flex-col gap-8 pt-2 lg:pt-0" : "flex max-w-reading flex-col gap-8 pt-2"}>
+        <ul className={`flex flex-col gap-8 ${layoutStyles.list}`}>
           {recommendations.map(({ quote, name, role }) => (
             <li key={quote}>
               <figure
-                className={`flex flex-col border-l border-line-strong py-1 ${theme.grid ? "gap-4 pl-6" : "gap-3 pl-5"}`}
+                className={`flex flex-col border-l border-line-strong py-1 ${layoutStyles.quote}`}
               >
                 <blockquote data-accent className="font-serif text-quote-sm text-pretty italic">
                   {quote}

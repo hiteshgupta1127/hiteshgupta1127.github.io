@@ -1,6 +1,6 @@
 import { AppLink } from "@/components/ui/app-link";
 import type { Project } from "@/content/projects";
-import { theme } from "@/lib/theme";
+import { byLayout } from "@/lib/theme";
 
 function Meta({ stack, highlight }: { stack: readonly string[]; highlight: string }) {
   return (
@@ -10,9 +10,17 @@ function Meta({ stack, highlight }: { stack: readonly string[]; highlight: strin
   );
 }
 
-/** Grid layout, and the home page's cards in every layout: `teaser` adds a case-study link under the meta line. */
-function ProjectCardGrid({ project, teaser }: { project: Project; teaser: boolean }) {
+const cardStyles = {
+  column: { name: "text-title", summary: "text-secondary" },
+  grid: { name: "text-card-sm sm:text-section-sm", summary: "text-copy" },
+  /** The home page's cards look the same in both layouts. */
+  teaser: { name: "text-card-sm sm:text-title", summary: "text-copy" },
+};
+
+/** `teaser`: phones get the project's shorter summary and stack, if it has one, and a case-study link closes the card. */
+export function ProjectCard({ project, teaser = false }: { project: Project; teaser?: boolean }) {
   const short = teaser ? project.teaser : undefined;
+  const style = teaser ? cardStyles.teaser : byLayout(cardStyles);
 
   return (
     <AppLink
@@ -20,24 +28,22 @@ function ProjectCardGrid({ project, teaser }: { project: Project; teaser: boolea
       className="flex flex-col gap-2 rounded-card border border-line bg-surface p-6 transition-colors hover:border-line-strong"
     >
       <div className="flex items-baseline justify-between gap-4">
-        <h3 className={teaser ? "text-card-sm font-medium sm:text-title" : "text-card-sm font-medium sm:text-section-sm"}>
-          {project.name}
-        </h3>
+        <h3 className={`font-medium ${style.name}`}>{project.name}</h3>
         <span className="font-mono text-label text-muted">{project.year}</span>
       </div>
       {short ? (
         <>
-          <p className="text-copy text-pretty sm:hidden">{short.summary}</p>
-          <p className="hidden text-copy text-pretty sm:block">{project.summary}</p>
+          <p className={`text-pretty sm:hidden ${style.summary}`}>{short.summary}</p>
+          <p className={`hidden text-pretty sm:block ${style.summary}`}>{project.summary}</p>
         </>
       ) : (
-        <p className="text-copy text-pretty">{project.summary}</p>
+        <p className={`text-pretty ${style.summary}`}>{project.summary}</p>
       )}
       {teaser ? (
         <>
           <p className="font-mono text-label text-muted sm:hidden">{(short?.stack ?? project.stack).join(" / ")}</p>
           <p className="hidden font-mono text-label text-muted sm:block">{project.stack.join(" / ")}</p>
-          <span className="text-small leading-normal font-medium underline underline-offset-4">Read case study →</span>
+          <span className="text-small leading-normal font-medium underline underline-offset-4">Read case study</span>
         </>
       ) : (
         <p className="font-mono text-label text-muted">
@@ -48,47 +54,11 @@ function ProjectCardGrid({ project, teaser }: { project: Project; teaser: boolea
   );
 }
 
-/** `teaser`: phones get the project's shorter summary and stack, if it has one. */
-export function ProjectCard({ project, teaser = false }: { project: Project; teaser?: boolean }) {
-  if (theme.grid || teaser) return <ProjectCardGrid project={project} teaser={teaser} />;
-
-  const short = teaser ? project.teaser : undefined;
-
-  return (
-    <AppLink
-      href={`/projects/${project.slug}`}
-      className="flex flex-col gap-2 rounded-card border border-line bg-surface p-6 transition-colors hover:border-line-strong"
-    >
-      <div className="flex items-baseline justify-between gap-4">
-        <h3 className="text-title font-medium">{project.name}</h3>
-        <span className="font-mono text-label text-muted">{project.year}</span>
-      </div>
-      {short ? (
-        <>
-          <p className="text-secondary text-pretty sm:hidden">{short.summary}</p>
-          <p className="hidden text-secondary text-pretty sm:block">{project.summary}</p>
-          <p className="font-mono text-label text-muted sm:hidden">
-            <Meta stack={short.stack} highlight={project.highlight} />
-          </p>
-          <p className="hidden font-mono text-label text-muted sm:block">
-            <Meta stack={project.stack} highlight={project.highlight} />
-          </p>
-        </>
-      ) : (
-        <>
-          <p className="text-secondary text-pretty">{project.summary}</p>
-          <p className="font-mono text-label text-muted">
-            <Meta stack={project.stack} highlight={project.highlight} />
-          </p>
-        </>
-      )}
-    </AppLink>
-  );
-}
+const listGap = byLayout({ column: "gap-3", grid: "gap-4" });
 
 export function ProjectList({ projects, teaser = false }: { projects: readonly Project[]; teaser?: boolean }) {
   return (
-    <ul className={`flex flex-col ${theme.grid ? "gap-4" : "gap-3"}`}>
+    <ul className={`flex flex-col ${listGap}`}>
       {projects.map((project) => (
         <li key={project.slug}>
           <ProjectCard project={project} teaser={teaser} />

@@ -1,14 +1,18 @@
+import { PageIntro, Section } from "@/components/layout";
 import { DetailList } from "@/components/ui/detail-list";
-import { PageIntro } from "@/components/ui/page-intro";
 import { PageStack } from "@/components/ui/page-stack";
-import { Section } from "@/components/ui/section";
 import { now } from "@/content/now";
 import { pageMetadata } from "@/content/seo";
-import { requireFullSite, theme } from "@/lib/theme";
+import { byLayout, requireFullSite } from "@/lib/theme";
 
 const intro = "What has my attention right now, in plain words.";
 
 export const metadata = pageMetadata({ path: "/now", title: "Now", description: intro });
+
+const layoutStyles = byLayout({
+  column: { name: "text-title", description: "text-secondary" },
+  grid: { name: "text-card-sm sm:text-section-sm", description: "text-copy" },
+});
 
 export default function NowPage() {
   requireFullSite();
@@ -26,12 +30,12 @@ export default function NowPage() {
       <Section title="Building">
         <div className="flex flex-col gap-2 rounded-card border border-line bg-surface p-6">
           <div className="flex items-baseline justify-between gap-4">
-            <h3 className={theme.grid ? "text-card-sm font-medium sm:text-section-sm" : "text-title font-medium"}>
+            <h3 className={`font-medium ${layoutStyles.name}`}>
               {building.name}
             </h3>
             <span className="font-mono text-label text-muted uppercase">{building.status}</span>
           </div>
-          <p className={`text-pretty ${theme.grid ? "text-copy" : "text-secondary"}`}>{building.description}</p>
+          <p className={`text-pretty ${layoutStyles.description}`}>{building.description}</p>
           <p className="font-mono text-label text-muted">{building.meta}</p>
         </div>
       </Section>

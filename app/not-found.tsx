@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
+import { PageIntro } from "@/components/layout";
 import { ButtonLink } from "@/components/ui/button-link";
-import { PageIntro } from "@/components/ui/page-intro";
 import { theme } from "@/lib/theme";
 
 export const metadata: Metadata = { title: "Page not found" };
@@ -16,7 +16,7 @@ export default function NotFound() {
         titleStyle="legacy"
       >
         <div className="pt-4">
-          <ButtonLink href="/">← Back home</ButtonLink>
+          <ButtonLink href="/">Back home</ButtonLink>
         </div>
       </PageIntro>
     );
@@ -31,7 +31,7 @@ export default function NotFound() {
         gap="gap-5"
       >
         <div className="pt-4">
-          <ButtonLink href="/">← Back home</ButtonLink>
+          <ButtonLink href="/">Back home</ButtonLink>
         </div>
       </PageIntro>
   );
